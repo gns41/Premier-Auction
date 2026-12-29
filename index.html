@@ -48,11 +48,12 @@
   <style>
     body {
       font-family: 'Inter', system-ui, sans-serif;
-      background-color: #EEF3FA;
+      background-color: #040B20;
       background-image:
-        linear-gradient(135deg, rgba(16, 42, 112, 0.06) 0%, rgba(255, 255, 255, 0.9) 42%, rgba(212, 160, 23, 0.08) 100%),
-        repeating-linear-gradient(-45deg, rgba(16, 42, 112, 0.025) 0px, rgba(16, 42, 112, 0.025) 1px, transparent 1px, transparent 18px);
-      color: #0F172A;
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37, 99, 235, 0.28) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 95% 20%, rgba(212, 160, 23, 0.14) 0%, transparent 60%),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 22px);
+      color: #F1F5F9;
       min-height: 100vh;
     }
 
@@ -115,11 +116,12 @@
     }
     .frame-card {
       padding: 1.5px;
-      background: linear-gradient(135deg, rgba(212, 160, 23, 0.65) 0%, rgba(29, 78, 216, 0.25) 55%, rgba(212, 160, 23, 0.45) 100%);
-      filter: drop-shadow(0 8px 18px rgba(9, 26, 74, 0.08));
+      background: linear-gradient(135deg, rgba(240, 196, 69, 0.58) 0%, rgba(37, 99, 235, 0.48) 52%, rgba(212, 160, 23, 0.36) 100%);
+      filter: drop-shadow(0 12px 24px rgba(2, 6, 23, 0.55));
     }
     .frame-card-inner {
-      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      background: linear-gradient(165deg, #0C1E4C 0%, #071333 65%, #050D24 100%);
+      color: #F1F5F9;
     }
 
     .pulse-danger {
@@ -137,8 +139,8 @@
       100% { transform: scale(1) rotate(-4deg); opacity: 1; }
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #E2E8F0; }
-    ::-webkit-scrollbar-thumb { background: #1E40AF; }
+    ::-webkit-scrollbar-track { background: #050D24; }
+    ::-webkit-scrollbar-thumb { background: #1D4ED8; }
   </style>
 </head>
 <body class="antialiased selection:bg-royal-200 selection:text-royal-950">
@@ -221,23 +223,23 @@
       <!-- Sharp Chamfered Broadcast KPI Strip -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
         <div class="frame-card clip-chamfer-sm">
-          <div class="frame-card-inner clip-chamfer-sm p-3.5 flex items-center justify-between border-l-4 border-l-royal-700">
+          <div class="frame-card-inner clip-chamfer-sm p-3.5 flex items-center justify-between border-l-4 border-l-royal-500">
             <div>
-              <p class="font-tech text-[11px] uppercase tracking-widest text-slate-500 font-bold">Upcoming</p>
-              <p id="statUpcoming" class="font-display text-2xl font-bold text-royal-950 leading-tight">0</p>
+              <p class="font-tech text-[11px] uppercase tracking-widest text-royal-200/80 font-bold">Upcoming</p>
+              <p id="statUpcoming" class="font-display text-2xl font-bold text-white leading-tight">0</p>
             </div>
-            <div class="w-9 h-9 clip-chamfer-sm bg-royal-50 text-royal-700 flex items-center justify-center">
+            <div class="w-9 h-9 clip-chamfer-sm bg-royal-800/80 text-royal-200 flex items-center justify-center">
               <i data-lucide="list-ordered" class="w-4 h-4"></i>
             </div>
           </div>
         </div>
         <div class="frame-card clip-chamfer-sm">
-          <div class="frame-card-inner clip-chamfer-sm p-3.5 flex items-center justify-between border-l-4 border-l-auric-500">
+          <div class="frame-card-inner clip-chamfer-sm p-3.5 flex items-center justify-between border-l-4 border-l-auric-400">
             <div>
-              <p class="font-tech text-[11px] uppercase tracking-widest text-slate-500 font-bold">Sold</p>
-              <p id="statSold" class="font-display text-2xl font-bold text-royal-700 leading-tight">0</p>
+              <p class="font-tech text-[11px] uppercase tracking-widest text-royal-200/80 font-bold">Sold</p>
+              <p id="statSold" class="font-display text-2xl font-bold text-auric-200 leading-tight">0</p>
             </div>
-            <div class="w-9 h-9 clip-chamfer-sm bg-auric-50 text-auric-600 flex items-center justify-center">
+            <div class="w-9 h-9 clip-chamfer-sm bg-auric-500/15 text-auric-400 flex items-center justify-center">
               <i data-lucide="trophy" class="w-4 h-4"></i>
             </div>
           </div>
@@ -245,21 +247,21 @@
         <div class="frame-card clip-chamfer-sm">
           <div class="frame-card-inner clip-chamfer-sm p-3.5 flex items-center justify-between border-l-4 border-l-slate-400">
             <div>
-              <p class="font-tech text-[11px] uppercase tracking-widest text-slate-500 font-bold">Unsold</p>
-              <p id="statUnsold" class="font-display text-2xl font-bold text-slate-700 leading-tight">0</p>
+              <p class="font-tech text-[11px] uppercase tracking-widest text-royal-200/80 font-bold">Unsold</p>
+              <p id="statUnsold" class="font-display text-2xl font-bold text-slate-200 leading-tight">0</p>
             </div>
-            <div class="w-9 h-9 clip-chamfer-sm bg-slate-100 text-slate-600 flex items-center justify-center">
+            <div class="w-9 h-9 clip-chamfer-sm bg-white/10 text-slate-300 flex items-center justify-center">
               <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
             </div>
           </div>
         </div>
         <div class="frame-card clip-chamfer-sm">
-          <div class="frame-card-inner clip-chamfer-sm p-3.5 flex items-center justify-between border-l-4 border-l-auric-500">
+          <div class="frame-card-inner clip-chamfer-sm p-3.5 flex items-center justify-between border-l-4 border-l-auric-400">
             <div>
-              <p class="font-tech text-[11px] uppercase tracking-widest text-slate-500 font-bold">Total Spent</p>
-              <p id="statSpent" class="font-display text-2xl font-bold text-auric-600 leading-tight">₹0 L</p>
+              <p class="font-tech text-[11px] uppercase tracking-widest text-royal-200/80 font-bold">Total Spent</p>
+              <p id="statSpent" class="font-display text-2xl font-bold gold-text leading-tight">₹0 L</p>
             </div>
-            <div class="w-9 h-9 clip-chamfer-sm bg-auric-50 text-auric-600 flex items-center justify-center">
+            <div class="w-9 h-9 clip-chamfer-sm bg-auric-500/15 text-auric-400 flex items-center justify-center">
               <i data-lucide="indian-rupee" class="w-4 h-4"></i>
             </div>
           </div>
@@ -284,8 +286,8 @@
 
             <!-- Sold / Unsold Stamp Overlay -->
             <div id="resultOverlay" class="hidden absolute inset-0 z-20 bg-royal-950/94 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
-              <div id="resultPhotoWrap" class="hidden p-[2px] gold-metal clip-chamfer-sm mb-3">
-                <div id="resultPhotoInner" class="w-24 h-24 clip-chamfer-sm overflow-hidden bg-royal-950"></div>
+              <div id="resultPhotoWrap" class="hidden p-[3px] gold-metal clip-chamfer mb-4 shadow-2xl">
+                <div id="resultPhotoInner" class="w-36 h-36 sm:w-44 sm:h-44 clip-chamfer overflow-hidden bg-royal-950"></div>
               </div>
               <div id="resultStamp" class="stamp-in clip-slant border-2 px-10 py-2.5 font-display text-4xl sm:text-5xl font-bold tracking-widest uppercase mb-4">
                 SOLD!
@@ -300,20 +302,20 @@
             <!-- Active Player Content -->
             <div id="activePlayerArea" class="relative z-10">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pb-6 border-b border-white/15">
-                <div class="flex items-center gap-4 sm:gap-5 min-w-0">
-                  <!-- Sharp Chamfered Gold-Beveled Player Pedestal -->
-                  <div class="p-[2.5px] gold-metal clip-chamfer shrink-0 shadow-xl">
-                    <div id="playerAvatar" class="w-20 h-20 sm:w-24 sm:h-24 clip-chamfer bg-gradient-to-b from-royal-800 to-royal-950 flex items-center justify-center font-display text-3xl sm:text-4xl font-bold text-auric-200 overflow-hidden">
+                <div class="flex flex-col sm:flex-row items-center sm:items-center gap-5 sm:gap-6 min-w-0 text-center sm:text-left">
+                  <!-- Large Projector-Ready Chamfered Gold-Beveled Player Portrait -->
+                  <div class="p-[3px] gold-metal clip-chamfer shrink-0 shadow-2xl ring-4 ring-auric-400/15">
+                    <div id="playerAvatar" class="w-36 h-36 sm:w-44 sm:h-44 lg:w-52 lg:h-52 clip-chamfer bg-gradient-to-b from-royal-800 to-royal-950 flex items-center justify-center font-display text-5xl sm:text-6xl font-bold text-auric-200 overflow-hidden">
                       AS
                     </div>
                   </div>
                   <div class="min-w-0">
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                      <span id="playerRoleBadge" class="clip-slant-sm px-3 py-0.5 text-[11px] font-tech font-extrabold uppercase tracking-widest bg-white text-royal-950">Batter</span>
-                      <span id="playerNationBadge" class="clip-slant-sm px-3 py-0.5 text-[11px] font-tech font-bold uppercase tracking-widest bg-royal-600/80 text-white border border-royal-200/30">India</span>
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2.5">
+                      <span id="playerRoleBadge" class="clip-slant-sm px-3.5 py-0.5 text-xs font-tech font-extrabold uppercase tracking-widest bg-white text-royal-950">Batter</span>
+                      <span id="playerNationBadge" class="clip-slant-sm px-3.5 py-0.5 text-xs font-tech font-bold uppercase tracking-widest bg-royal-600/85 text-white border border-royal-200/30">India</span>
                     </div>
-                    <h2 id="playerName" class="font-display text-3xl sm:text-4xl font-bold text-white tracking-wider uppercase leading-none truncate">No Player Loaded</h2>
-                    <p class="font-tech text-xs sm:text-sm text-royal-200 mt-1.5 uppercase tracking-wider font-semibold">
+                    <h2 id="playerName" class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-wider uppercase leading-tight break-words">No Player Loaded</h2>
+                    <p class="font-tech text-sm sm:text-base text-royal-200 mt-2 uppercase tracking-wider font-semibold">
                       Base Price: <span id="playerBasePrice" class="text-auric-200 font-extrabold">₹0 L</span>
                     </p>
                   </div>
@@ -341,7 +343,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-5">
                 <div class="bg-gradient-to-r from-royal-950/90 to-royal-900/75 clip-chamfer-sm border-l-4 border-l-auric-400 p-4 sm:p-5">
                   <p class="font-tech text-[11px] uppercase tracking-[0.2em] text-auric-200 font-bold mb-0.5">Current Bid</p>
-                  <p id="currentBidDisplay" class="font-display text-4xl sm:text-5xl font-bold gold-text tabular-nums leading-tight">₹0 L</p>
+                  <p id="currentBidDisplay" class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold gold-text tabular-nums leading-tight">₹0 L</p>
                   <p id="nextBidHint" class="font-tech text-xs text-royal-200 mt-1 uppercase tracking-wider font-semibold">Next Bid: ₹0 L</p>
                 </div>
                 <div class="bg-gradient-to-r from-royal-950/90 to-royal-900/75 clip-chamfer-sm border-l-4 border-l-white p-4 sm:p-5 flex flex-col justify-center">
@@ -378,17 +380,17 @@
           </div>
         </div>
 
-        <!-- Sharp White Live Bid Ticker -->
+        <!-- Live Bid Ticker -->
         <div class="lg:col-span-4 frame-card clip-chamfer">
           <div class="frame-card-inner clip-chamfer p-5 flex flex-col h-full">
-            <div class="flex items-center justify-between pb-3 mb-3 border-b-2 border-royal-900/10">
-              <h3 class="font-display text-base font-bold tracking-wider uppercase text-royal-950 flex items-center gap-2">
-                <i data-lucide="activity" class="w-4 h-4 text-auric-600"></i> Live Bid Ticker
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/15">
+              <h3 class="font-display text-base font-bold tracking-wider uppercase text-white flex items-center gap-2">
+                <i data-lucide="activity" class="w-4 h-4 text-auric-400"></i> Live Bid Ticker
               </h3>
-              <span id="bidCountBadge" class="clip-slant-sm px-3 py-0.5 bg-royal-900 text-auric-200 font-tech text-[11px] font-bold uppercase tracking-wider">0 bids</span>
+              <span id="bidCountBadge" class="clip-slant-sm px-3 py-0.5 gold-metal text-royal-950 font-tech text-[11px] font-extrabold uppercase tracking-wider">0 bids</span>
             </div>
-            <div id="bidLogList" class="flex-1 overflow-y-auto max-h-[340px] space-y-2 pr-1">
-              <div class="text-center py-12 text-xs text-slate-400 font-medium">Bids for the current player will appear here.</div>
+            <div id="bidLogList" class="flex-1 overflow-y-auto max-h-[420px] space-y-2 pr-1">
+              <div class="text-center py-12 text-xs text-royal-200/60 font-medium">Bids for the current player will appear here.</div>
             </div>
           </div>
         </div>
@@ -397,15 +399,15 @@
       <!-- Bidder Paddles Section (12+ Simultaneous Bidders) -->
       <div class="frame-card clip-chamfer">
         <div class="frame-card-inner clip-chamfer p-5 sm:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-royal-900/10">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-white/15">
             <div>
-              <h3 class="font-display text-lg font-bold tracking-wider uppercase text-royal-950 flex items-center gap-2">
+              <h3 class="font-display text-lg font-bold tracking-wider uppercase text-white flex items-center gap-2">
                 <span class="w-2.5 h-6 gold-metal inline-block"></span>
                 <span id="paddlesHeading">Bidder Paddles (12 Teams Active)</span>
               </h3>
-              <p id="paddlesSubtext" class="text-xs text-slate-500 mt-0.5 ml-4">Click any team's paddle to place the next bid. Each bid automatically resets the 10-second countdown.</p>
+              <p id="paddlesSubtext" class="text-xs text-royal-200/75 mt-0.5 ml-4">Click any team's paddle to place the next bid. Each bid automatically resets the 10-second countdown.</p>
             </div>
-            <div id="bidderModeBadge" class="hidden clip-slant-sm px-3.5 py-1.5 bg-royal-900 text-auric-200 font-tech text-xs font-bold uppercase tracking-wider"></div>
+            <div id="bidderModeBadge" class="hidden clip-slant-sm px-3.5 py-1.5 gold-metal text-royal-950 font-tech text-xs font-extrabold uppercase tracking-wider"></div>
           </div>
           <div id="bidderPaddlesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3.5">
             <!-- Populated dynamically -->
@@ -417,21 +419,21 @@
     <!-- TAB 2: PLAYER POOL MANAGER -->
     <section id="view-players" class="hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Add Player Form -->
-        <div class="lg:col-span-4 frame-card clip-chamfer h-fit">
+        <!-- Add Player Form (Host Only) -->
+        <div id="addPlayerPanel" class="lg:col-span-4 frame-card clip-chamfer h-fit">
           <div class="frame-card-inner clip-chamfer p-5 sm:p-6 space-y-4">
-            <h2 class="font-display text-lg font-bold tracking-wider uppercase text-royal-950 flex items-center gap-2">
+            <h2 class="font-display text-lg font-bold tracking-wider uppercase text-white flex items-center gap-2">
               <span class="w-2 h-5 gold-metal inline-block"></span> Add Player
             </h2>
             <form id="addPlayerForm" class="space-y-3.5">
               <div>
-                <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Player Name *</label>
-                <input id="inPlayerName" type="text" required placeholder="e.g. Aarav Sharma" class="w-full px-3 py-2 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600 focus:ring-2 focus:ring-royal-100" />
+                <label class="block font-tech text-xs font-bold uppercase tracking-wider text-auric-200 mb-1">Player Name *</label>
+                <input id="inPlayerName" type="text" required placeholder="e.g. Aarav Sharma" class="w-full px-3 py-2 bg-[#040C24] border border-royal-700/80 text-sm text-white placeholder-royal-200/40 focus:outline-none focus:border-auric-400 focus:ring-1 focus:ring-auric-400/40" />
               </div>
               <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Role *</label>
-                  <select id="inPlayerRole" class="w-full px-3 py-2 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600">
+                  <label class="block font-tech text-xs font-bold uppercase tracking-wider text-auric-200 mb-1">Role *</label>
+                  <select id="inPlayerRole" class="w-full px-3 py-2 bg-[#040C24] border border-royal-700/80 text-sm text-white focus:outline-none focus:border-auric-400">
                     <option value="Batter">Batter</option>
                     <option value="Bowler">Bowler</option>
                     <option value="All-Rounder">All-Rounder</option>
@@ -439,35 +441,35 @@
                   </select>
                 </div>
                 <div>
-                  <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Nation <span class="text-slate-400 font-normal">(Opt)</span></label>
-                  <input id="inPlayerNation" type="text" placeholder="e.g. India" class="w-full px-3 py-2 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600" />
+                  <label class="block font-tech text-xs font-bold uppercase tracking-wider text-auric-200 mb-1">Nation <span class="text-royal-200/50 font-normal">(Opt)</span></label>
+                  <input id="inPlayerNation" type="text" placeholder="e.g. India" class="w-full px-3 py-2 bg-[#040C24] border border-royal-700/80 text-sm text-white placeholder-royal-200/40 focus:outline-none focus:border-auric-400" />
                 </div>
               </div>
               <div>
-                <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Base Price (Lakhs ₹)</label>
+                <label class="block font-tech text-xs font-bold uppercase tracking-wider text-auric-200 mb-1">Base Price (Lakhs ₹)</label>
                 <div class="flex items-center gap-2">
-                  <input id="inPlayerBase" type="number" min="0" step="5" value="100" class="w-full px-3 py-2 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600" />
-                  <span id="basePricePreview" class="clip-slant-sm bg-royal-900 text-auric-200 font-tech text-xs font-extrabold px-3 py-2 whitespace-nowrap min-w-[76px] text-center">₹1 Cr</span>
+                  <input id="inPlayerBase" type="number" min="0" step="5" value="100" class="w-full px-3 py-2 bg-[#040C24] border border-royal-700/80 text-sm text-white focus:outline-none focus:border-auric-400" />
+                  <span id="basePricePreview" class="clip-slant-sm gold-metal text-royal-950 font-tech text-xs font-extrabold px-3 py-2 whitespace-nowrap min-w-[76px] text-center">₹1 Cr</span>
                 </div>
-                <p class="text-[11px] text-slate-500 mt-1">100 Lakhs = ₹1 Cr · Leave 0 for no minimum</p>
+                <p class="text-[11px] text-royal-200/65 mt-1">100 Lakhs = ₹1 Cr · Leave 0 for no minimum</p>
               </div>
               <div>
-                <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Player Photo <span class="text-slate-400 font-normal">(Opt)</span></label>
+                <label class="block font-tech text-xs font-bold uppercase tracking-wider text-auric-200 mb-1">Player Photo <span class="text-royal-200/50 font-normal">(Opt)</span></label>
                 <div class="flex items-center gap-2.5">
-                  <div id="inPlayerPhotoPreview" class="w-12 h-12 clip-chamfer-sm bg-royal-950 border border-auric-400/50 flex items-center justify-center text-auric-200 overflow-hidden shrink-0">
+                  <div id="inPlayerPhotoPreview" class="w-12 h-12 clip-chamfer-sm bg-royal-950 border border-auric-400/60 flex items-center justify-center text-auric-200 overflow-hidden shrink-0">
                     <i data-lucide="camera" class="w-5 h-5"></i>
                   </div>
                   <div class="flex-1 min-w-0 space-y-1.5">
                     <div class="flex items-center gap-1.5">
-                      <label class="clip-slant-sm px-3 py-1.5 bg-royal-900 hover:bg-royal-800 text-white text-[11px] font-tech font-bold uppercase tracking-wider cursor-pointer transition flex items-center gap-1">
+                      <label class="clip-slant-sm px-3 py-1.5 bg-royal-800 hover:bg-royal-700 border border-royal-500/40 text-white text-[11px] font-tech font-bold uppercase tracking-wider cursor-pointer transition flex items-center gap-1">
                         <i data-lucide="image-plus" class="w-3.5 h-3.5 text-auric-200"></i> Upload Photo
                         <input id="inPlayerPhotoFile" type="file" accept="image/*" class="hidden" />
                       </label>
-                      <button id="clearPhotoPreviewBtn" type="button" class="hidden px-2.5 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-bold transition">
+                      <button id="clearPhotoPreviewBtn" type="button" class="hidden px-2.5 py-1.5 bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold transition">
                         Remove
                       </button>
                     </div>
-                    <input id="inPlayerPhotoUrl" type="url" placeholder="Or paste image URL (https://...)" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-royal-600" />
+                    <input id="inPlayerPhotoUrl" type="url" placeholder="Or paste image URL (https://...)" class="w-full px-2.5 py-1.5 bg-[#040C24] border border-royal-700/80 text-xs text-white placeholder-royal-200/40 focus:outline-none focus:border-auric-400" />
                   </div>
                 </div>
               </div>
@@ -476,15 +478,15 @@
               </button>
             </form>
 
-            <div class="pt-4 border-t border-slate-200 space-y-2.5">
-              <h3 class="font-tech text-xs font-extrabold uppercase tracking-widest text-royal-900">Bulk Import (CSV / Lines)</h3>
-              <p class="text-[11px] text-slate-500">Format: <code class="text-royal-800 bg-royal-50 px-1 py-0.5">Name, Role, Nation (opt), BaseLakhs (opt → 0), PhotoURL (opt)</code></p>
-              <textarea id="bulkImportText" rows="4" placeholder="Rohan Verma, Batter, India, 150&#10;Sam Carter, Bowler, Australia, &#10;Kiran Nair, All-Rounder" class="w-full px-3 py-2 bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-royal-600 font-mono"></textarea>
+            <div class="pt-4 border-t border-white/15 space-y-2.5">
+              <h3 class="font-tech text-xs font-extrabold uppercase tracking-widest text-auric-200">Bulk Import (CSV / Lines)</h3>
+              <p class="text-[11px] text-royal-200/70">Format: <code class="text-auric-200 bg-royal-950/90 px-1.5 py-0.5 border border-royal-700/60">Name, Role, Nation (opt), BaseLakhs (opt → 0), PhotoURL (opt)</code></p>
+              <textarea id="bulkImportText" rows="4" placeholder="Rohan Verma, Batter, India, 150&#10;Sam Carter, Bowler, Australia, &#10;Kiran Nair, All-Rounder" class="w-full px-3 py-2 bg-[#040C24] border border-royal-700/80 text-xs text-white placeholder-royal-200/40 focus:outline-none focus:border-auric-400 font-mono"></textarea>
               <div class="flex gap-2">
                 <button id="bulkImportBtn" type="button" class="flex-1 py-2 clip-slant-sm gold-metal hover:brightness-110 text-royal-950 font-tech text-xs font-extrabold uppercase tracking-wider shadow-sm transition">
                   Import Lines
                 </button>
-                <label class="px-3.5 py-2 clip-slant-sm bg-royal-900 hover:bg-royal-800 text-white text-xs font-tech font-bold uppercase tracking-wider cursor-pointer transition flex items-center gap-1.5">
+                <label class="px-3.5 py-2 clip-slant-sm bg-royal-800 hover:bg-royal-700 border border-royal-500/40 text-white text-xs font-tech font-bold uppercase tracking-wider cursor-pointer transition flex items-center gap-1.5">
                   <i data-lucide="upload" class="w-3.5 h-3.5 text-auric-200"></i> CSV File
                   <input id="csvFileInput" type="file" accept=".csv,.txt" class="hidden" />
                 </label>
@@ -494,23 +496,23 @@
         </div>
 
         <!-- Player List Table -->
-        <div class="lg:col-span-8 frame-card clip-chamfer">
+        <div id="playerTablePanel" class="lg:col-span-8 frame-card clip-chamfer">
           <div class="frame-card-inner clip-chamfer p-5 sm:p-6 flex flex-col h-full">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div class="flex items-center gap-1 bg-slate-100 p-1 border border-slate-200">
+              <div class="flex items-center gap-1 bg-[#040C24] p-1 border border-royal-700/70">
                 <button data-filter="all" class="pool-filter-btn clip-slant-sm px-3.5 py-1 text-xs font-tech font-bold uppercase tracking-wider">All</button>
                 <button data-filter="upcoming" class="pool-filter-btn clip-slant-sm px-3.5 py-1 text-xs font-tech font-bold uppercase tracking-wider">Upcoming</button>
                 <button data-filter="sold" class="pool-filter-btn clip-slant-sm px-3.5 py-1 text-xs font-tech font-bold uppercase tracking-wider">Sold</button>
                 <button data-filter="unsold" class="pool-filter-btn clip-slant-sm px-3.5 py-1 text-xs font-tech font-bold uppercase tracking-wider">Unsold</button>
               </div>
-              <div class="flex flex-wrap items-center gap-2">
+              <div id="poolHostActions" class="flex flex-wrap items-center gap-2">
                 <button id="reauctionUnsoldBtn" class="clip-slant-sm px-3.5 py-1.5 gold-metal hover:brightness-105 text-royal-950 font-tech text-xs font-extrabold uppercase tracking-wider transition">
                   Re-Auction Unsold
                 </button>
-                <button id="loadSampleBtn" class="clip-slant-sm px-3.5 py-1.5 bg-royal-50 hover:bg-royal-100 text-royal-900 border border-royal-200 font-tech text-xs font-bold uppercase tracking-wider transition">
+                <button id="loadSampleBtn" class="clip-slant-sm px-3.5 py-1.5 bg-royal-800/80 hover:bg-royal-700 text-royal-100 border border-royal-600/60 font-tech text-xs font-bold uppercase tracking-wider transition">
                   Load Sample
                 </button>
-                <button id="clearPoolBtn" class="clip-slant-sm px-3.5 py-1.5 bg-slate-200 hover:bg-red-100 text-slate-700 hover:text-red-700 font-tech text-xs font-bold uppercase tracking-wider transition">
+                <button id="clearPoolBtn" class="clip-slant-sm px-3.5 py-1.5 bg-white/10 hover:bg-red-900/70 text-slate-200 hover:text-red-200 font-tech text-xs font-bold uppercase tracking-wider transition">
                   Clear Pool
                 </button>
               </div>
@@ -519,16 +521,16 @@
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead>
-                  <tr class="bg-royal-950 text-auric-200 font-tech text-[11px] uppercase tracking-widest">
+                  <tr class="bg-[#040B1F] text-auric-200 font-tech text-[11px] uppercase tracking-widest border-b border-auric-400/40">
                     <th class="py-2.5 px-3">Player</th>
                     <th class="py-2.5 px-2">Role</th>
                     <th class="py-2.5 px-2">Nation</th>
                     <th class="py-2.5 px-2">Base</th>
                     <th class="py-2.5 px-2">Status</th>
-                    <th class="py-2.5 px-3 text-right">Actions</th>
+                    <th id="poolActionsHeader" class="py-2.5 px-3 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody id="playerTableBody" class="divide-y divide-slate-200">
+                <tbody id="playerTableBody" class="divide-y divide-royal-800/60">
                   <!-- Populated dynamically -->
                 </tbody>
               </table>
@@ -542,10 +544,10 @@
     <section id="view-teams" class="hidden space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="font-display text-2xl font-bold uppercase tracking-wider text-royal-950 flex items-center gap-2">
+          <h2 class="font-display text-2xl font-bold uppercase tracking-wider text-white flex items-center gap-2">
             <span class="w-2.5 h-6 gold-metal inline-block"></span> Teams &amp; Squads
           </h2>
-          <p class="text-xs text-slate-500 ml-4">Live purse balances, squad slots filled, and acquired players for every franchise.</p>
+          <p class="text-xs text-royal-200/75 ml-4">Live purse balances, squad slots filled, and acquired players for every franchise.</p>
         </div>
         <button id="exportCsvBtn" class="px-5 py-2.5 clip-slant blue-btn text-white font-tech text-xs font-extrabold uppercase tracking-widest flex items-center gap-1.5 shadow-md transition">
           <i data-lucide="download" class="w-4 h-4 text-auric-200"></i> Export Results CSV
@@ -561,49 +563,49 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5 frame-card clip-chamfer h-fit">
           <div class="frame-card-inner clip-chamfer p-5 sm:p-6 space-y-4">
-            <h2 class="font-display text-lg font-bold tracking-wider uppercase text-royal-950 flex items-center gap-2">
+            <h2 class="font-display text-lg font-bold tracking-wider uppercase text-white flex items-center gap-2">
               <span class="w-2 h-5 gold-metal inline-block"></span> Auction Rules
             </h2>
             <div class="space-y-3.5">
               <div>
-                <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Number of Bidders / Teams (2–20)</label>
-                <input id="cfgTeamCount" type="number" min="2" max="20" value="12" class="w-full px-3 py-2 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600" />
+                <label class="block font-tech text-xs font-bold uppercase tracking-wider text-auric-200 mb-1">Number of Bidders / Teams (2–20)</label>
+                <input id="cfgTeamCount" type="number" min="2" max="20" value="12" class="w-full px-3 py-2 bg-[#040C24] border border-royal-700/80 text-sm text-white focus:outline-none focus:border-auric-400" />
               </div>
               <div>
-                <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Purse Limit per Bidder (Lakhs ₹)</label>
+                <label class="block font-tech text-xs font-bold uppercase tracking-wider text-auric-200 mb-1">Purse Limit per Bidder (Lakhs ₹)</label>
                 <div class="flex items-center gap-2">
-                  <input id="cfgPurseLimit" type="number" min="100" step="100" value="10000" class="w-full px-3 py-2 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600" />
-                  <span id="cfgPursePreview" class="clip-slant-sm bg-royal-900 text-auric-200 font-tech text-xs font-extrabold px-3 py-2 whitespace-nowrap min-w-[82px] text-center">₹100 Cr</span>
+                  <input id="cfgPurseLimit" type="number" min="100" step="100" value="10000" class="w-full px-3 py-2 bg-[#040C24] border border-royal-700/80 text-sm text-white focus:outline-none focus:border-auric-400" />
+                  <span id="cfgPursePreview" class="clip-slant-sm gold-metal text-royal-950 font-tech text-xs font-extrabold px-3 py-2 whitespace-nowrap min-w-[82px] text-center">₹100 Cr</span>
                 </div>
               </div>
               <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Max Players / Team</label>
-                  <input id="cfgMaxPlayers" type="number" min="1" max="30" value="15" class="w-full px-3 py-2 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600" />
+                  <label class="block font-tech text-xs font-bold uppercase tracking-wider text-auric-200 mb-1">Max Players / Team</label>
+                  <input id="cfgMaxPlayers" type="number" min="1" max="30" value="15" class="w-full px-3 py-2 bg-[#040C24] border border-royal-700/80 text-sm text-white focus:outline-none focus:border-auric-400" />
                 </div>
                 <div>
-                  <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Countdown (sec)</label>
-                  <input id="cfgTimerSec" type="number" min="3" max="60" value="10" class="w-full px-3 py-2 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600" />
+                  <label class="block font-tech text-xs font-bold uppercase tracking-wider text-auric-200 mb-1">Countdown (sec)</label>
+                  <input id="cfgTimerSec" type="number" min="3" max="60" value="10" class="w-full px-3 py-2 bg-[#040C24] border border-royal-700/80 text-sm text-white focus:outline-none focus:border-auric-400" />
                 </div>
               </div>
               <div>
-                <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Bid Increment Rule</label>
-                <select id="cfgIncrementMode" class="w-full px-3 py-2 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600">
+                <label class="block font-tech text-xs font-bold uppercase tracking-wider text-auric-200 mb-1">Bid Increment Rule</label>
+                <select id="cfgIncrementMode" class="w-full px-3 py-2 bg-[#040C24] border border-royal-700/80 text-sm text-white focus:outline-none focus:border-auric-400">
                   <option value="ipl">IPL Smart Slabs (+10L / +20L / +25L / +50L)</option>
                   <option value="fixed">Fixed Increment</option>
                 </select>
               </div>
               <div id="fixedIncWrapper" class="hidden">
-                <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Fixed Increment (Lakhs ₹)</label>
-                <input id="cfgFixedInc" type="number" min="5" step="5" value="20" class="w-full px-3 py-2 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600" />
+                <label class="block font-tech text-xs font-bold uppercase tracking-wider text-auric-200 mb-1">Fixed Increment (Lakhs ₹)</label>
+                <input id="cfgFixedInc" type="number" min="5" step="5" value="20" class="w-full px-3 py-2 bg-[#040C24] border border-royal-700/80 text-sm text-white focus:outline-none focus:border-auric-400" />
               </div>
               <button id="applyRulesBtn" class="w-full py-2.5 clip-slant blue-btn text-white font-tech font-extrabold uppercase tracking-widest text-sm shadow-md transition">
                 Save &amp; Apply Rules
               </button>
             </div>
 
-            <div class="pt-4 border-t border-slate-200">
-              <button id="resetAuctionBtn" class="w-full py-2.5 clip-slant-sm bg-slate-200 hover:bg-red-100 text-slate-800 hover:text-red-800 font-tech font-bold uppercase tracking-wider text-xs transition">
+            <div class="pt-4 border-t border-white/15">
+              <button id="resetAuctionBtn" class="w-full py-2.5 clip-slant-sm bg-white/10 hover:bg-red-900/70 text-slate-200 hover:text-red-200 font-tech font-bold uppercase tracking-wider text-xs transition">
                 Reset Auction Progress (Keep Players &amp; Teams)
               </button>
             </div>
@@ -614,10 +616,10 @@
         <div class="lg:col-span-7 frame-card clip-chamfer">
           <div class="frame-card-inner clip-chamfer p-5 sm:p-6">
             <div class="flex items-center justify-between mb-4">
-              <h2 class="font-display text-lg font-bold tracking-wider uppercase text-royal-950 flex items-center gap-2">
+              <h2 class="font-display text-lg font-bold tracking-wider uppercase text-white flex items-center gap-2">
                 <span class="w-2 h-5 gold-metal inline-block"></span> Customize Bidder / Team Names
               </h2>
-              <span class="text-xs text-slate-400 font-medium">Auto-saved</span>
+              <span class="text-xs text-royal-200/60 font-medium">Auto-saved</span>
             </div>
             <div id="teamNamesEditor" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[460px] overflow-y-auto pr-1">
               <!-- Populated dynamically -->
@@ -630,35 +632,35 @@
   </main>
 
   <!-- Live Sync / Hosting Modal -->
-  <div id="syncModal" class="hidden fixed inset-0 z-50 bg-royal-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="syncModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="frame-gold-lg clip-chamfer max-w-xl w-full max-h-[90vh]">
-      <div class="bg-white clip-chamfer p-6 max-h-[88vh] overflow-y-auto space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b-2 border-royal-900/10">
-          <h3 class="font-display text-lg font-bold uppercase tracking-wider text-royal-950 flex items-center gap-2">
-            <i data-lucide="radio" class="w-5 h-5 text-auric-600"></i> Multi-Device Live Sync &amp; Hosting
+      <div class="frame-card-inner clip-chamfer p-6 max-h-[88vh] overflow-y-auto space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-white/15">
+          <h3 class="font-display text-lg font-bold uppercase tracking-wider text-white flex items-center gap-2">
+            <i data-lucide="radio" class="w-5 h-5 text-auric-400"></i> Multi-Device Live Sync &amp; Hosting
           </h3>
-          <button id="closeSyncModalBtn" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600">
+          <button id="closeSyncModalBtn" class="p-1.5 bg-white/10 hover:bg-white/20 text-royal-100">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
 
-        <p class="text-xs text-slate-600 leading-relaxed">
-          Run locally right now with all 12+ paddles on one screen, or connect a free <strong>Firebase Realtime Database</strong> so 12+ bidders can join from their own phones/laptops simultaneously.
+        <p class="text-xs text-royal-200/85 leading-relaxed">
+          Run locally right now with all 12+ paddles on one screen, or connect a free <strong class="text-white">Firebase Realtime Database</strong> so 12+ bidders can join from their own phones/laptops simultaneously.
         </p>
 
-        <div class="space-y-3 bg-royal-50/70 p-4 border border-royal-200">
+        <div class="space-y-3 bg-[#040C24]/90 p-4 border border-royal-700/70">
           <div>
-            <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Firebase Realtime Database URL</label>
-            <input id="fbUrlInput" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full px-3 py-2 bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-royal-600 font-mono" />
+            <label class="block font-tech text-xs font-bold uppercase tracking-wider text-auric-200 mb-1">Firebase Realtime Database URL</label>
+            <input id="fbUrlInput" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full px-3 py-2 bg-[#071333] border border-royal-700/80 text-xs text-white placeholder-royal-200/40 focus:outline-none focus:border-auric-400 font-mono" />
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Room Code</label>
-              <input id="fbRoomInput" type="text" value="IPL2026" class="w-full px-3 py-2 bg-white border border-slate-300 text-xs text-slate-900 uppercase font-mono focus:outline-none focus:border-royal-600" />
+              <label class="block font-tech text-xs font-bold uppercase tracking-wider text-auric-200 mb-1">Room Code</label>
+              <input id="fbRoomInput" type="text" value="IPL2026" class="w-full px-3 py-2 bg-[#071333] border border-royal-700/80 text-xs text-white uppercase font-mono focus:outline-none focus:border-auric-400" />
             </div>
             <div>
-              <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Your Role</label>
-              <select id="fbRoleSelect" class="w-full px-3 py-2 bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-royal-600">
+              <label class="block font-tech text-xs font-bold uppercase tracking-wider text-auric-200 mb-1">Your Role</label>
+              <select id="fbRoleSelect" class="w-full px-3 py-2 bg-[#071333] border border-royal-700/80 text-xs text-white focus:outline-none focus:border-auric-400">
                 <option value="host">Host (Auctioneer)</option>
                 <option value="bidder">Bidder (Join as Team)</option>
               </select>
@@ -666,10 +668,10 @@
           </div>
           <div id="fbTeamSelectWrap" class="hidden space-y-1.5">
             <div class="flex items-center justify-between">
-              <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900">Select Your Team</label>
-              <button id="fetchRoomTeamsBtn" type="button" class="text-[11px] font-bold text-royal-700 hover:text-royal-900 underline">Load Host Teams</button>
+              <label class="block font-tech text-xs font-bold uppercase tracking-wider text-auric-200">Select Your Team</label>
+              <button id="fetchRoomTeamsBtn" type="button" class="text-[11px] font-bold text-auric-400 hover:text-auric-200 underline">Load Host Teams</button>
             </div>
-            <select id="fbTeamSelect" class="w-full px-3 py-2 bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-royal-600"></select>
+            <select id="fbTeamSelect" class="w-full px-3 py-2 bg-[#071333] border border-royal-700/80 text-xs text-white focus:outline-none focus:border-auric-400"></select>
           </div>
           <div class="flex flex-wrap gap-2 pt-1">
             <button id="connectSyncBtn" class="flex-1 py-2.5 clip-slant blue-btn text-white font-tech font-extrabold uppercase tracking-wider text-xs shadow-sm transition">
@@ -678,19 +680,19 @@
             <button id="copyJoinLinkBtn" type="button" class="hidden px-4 py-2.5 clip-slant-sm gold-metal hover:brightness-110 text-royal-950 font-tech font-extrabold uppercase tracking-wider text-xs shadow-sm transition">
               Copy Join Link
             </button>
-            <button id="disconnectSyncBtn" class="px-4 py-2.5 clip-slant-sm bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-tech font-bold uppercase tracking-wider text-xs transition">
+            <button id="disconnectSyncBtn" class="px-4 py-2.5 clip-slant-sm bg-white/10 hover:bg-white/20 text-white border border-white/15 font-tech font-bold uppercase tracking-wider text-xs transition">
               Local Mode
             </button>
           </div>
-          <p id="syncFeedback" class="text-[11px] text-slate-500 hidden"></p>
+          <p id="syncFeedback" class="text-[11px] text-royal-200 hidden"></p>
         </div>
 
-        <div class="bg-auric-50 p-4 border-l-4 border-l-auric-500 space-y-2 text-xs text-slate-700">
-          <p class="font-tech font-extrabold uppercase tracking-wider text-royal-950">How to Host Free in 3 Minutes:</p>
+        <div class="bg-auric-500/10 p-4 border-l-4 border-l-auric-400 space-y-2 text-xs text-royal-100">
+          <p class="font-tech font-extrabold uppercase tracking-wider text-auric-200">How to Host Free in 3 Minutes:</p>
           <ol class="list-decimal list-inside space-y-1">
-            <li>Download this HTML file and rename it <code class="text-royal-800 bg-white px-1 border border-slate-200">index.html</code>.</li>
-            <li>Drag &amp; drop the folder onto <strong>Netlify Drop</strong> (<code class="text-royal-800">app.netlify.com/drop</code>) or push to <strong>GitHub Pages</strong>.</li>
-            <li>For 12+ phones bidding live: create a free project in <strong>Firebase Console</strong> → Build → <strong>Realtime Database</strong> (start in test mode), copy the <code class="text-royal-800">https://...firebaseio.com</code> URL, and paste it above.</li>
+            <li>Download this HTML file and rename it <code class="text-auric-200 bg-royal-950 px-1 border border-royal-700">index.html</code>.</li>
+            <li>Drag &amp; drop the folder onto <strong class="text-white">Netlify Drop</strong> (<code class="text-auric-200">app.netlify.com/drop</code>) or push to <strong class="text-white">GitHub Pages</strong>.</li>
+            <li>For 12+ phones bidding live: create a free project in <strong class="text-white">Firebase Console</strong> → Build → <strong class="text-white">Realtime Database</strong> (start in test mode), copy the <code class="text-auric-200">https://...firebaseio.com</code> URL, and paste it above.</li>
           </ol>
         </div>
       </div>
@@ -698,13 +700,13 @@
   </div>
 
   <!-- Confirmation Modal -->
-  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-royal-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="frame-gold-lg clip-chamfer-sm max-w-sm w-full">
-      <div class="bg-white clip-chamfer-sm p-6 space-y-4">
-        <h3 id="confirmTitle" class="font-display text-lg font-bold uppercase tracking-wider text-royal-950">Confirm Action</h3>
-        <p id="confirmMessage" class="text-xs text-slate-600 leading-relaxed"></p>
+      <div class="frame-card-inner clip-chamfer-sm p-6 space-y-4">
+        <h3 id="confirmTitle" class="font-display text-lg font-bold uppercase tracking-wider text-white">Confirm Action</h3>
+        <p id="confirmMessage" class="text-xs text-royal-200 leading-relaxed"></p>
         <div class="flex justify-end gap-2">
-          <button id="confirmCancelBtn" class="px-4 py-2 clip-slant-sm bg-slate-100 hover:bg-slate-200 text-slate-700 font-tech text-xs font-bold uppercase tracking-wider transition">Cancel</button>
+          <button id="confirmCancelBtn" class="px-4 py-2 clip-slant-sm bg-white/10 hover:bg-white/20 text-white font-tech text-xs font-bold uppercase tracking-wider transition">Cancel</button>
           <button id="confirmOkBtn" class="px-5 py-2 clip-slant-sm blue-btn text-white font-tech text-xs font-extrabold uppercase tracking-wider transition">Confirm</button>
         </div>
       </div>
@@ -712,27 +714,27 @@
   </div>
 
   <!-- Edit Player Photo Modal -->
-  <div id="photoModal" class="hidden fixed inset-0 z-50 bg-royal-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="photoModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="frame-gold-lg clip-chamfer-sm max-w-sm w-full">
-      <div class="bg-white clip-chamfer-sm p-6 space-y-4">
-        <div class="flex items-center justify-between pb-2 border-b border-slate-200">
-          <h3 id="photoModalTitle" class="font-display text-base font-bold uppercase tracking-wider text-royal-950 truncate">Update Player Photo</h3>
-          <button id="closePhotoModalBtn" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600">
+      <div class="frame-card-inner clip-chamfer-sm p-6 space-y-4">
+        <div class="flex items-center justify-between pb-2 border-b border-white/15">
+          <h3 id="photoModalTitle" class="font-display text-base font-bold uppercase tracking-wider text-white truncate">Update Player Photo</h3>
+          <button id="closePhotoModalBtn" class="p-1.5 bg-white/10 hover:bg-white/20 text-royal-100">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
         <div class="flex flex-col items-center gap-3">
           <div class="p-[2px] gold-metal clip-chamfer-sm">
-            <div id="editPhotoPreview" class="w-24 h-24 clip-chamfer-sm bg-royal-950 flex items-center justify-center text-auric-200 overflow-hidden font-display text-2xl font-bold"></div>
+            <div id="editPhotoPreview" class="w-32 h-32 clip-chamfer-sm bg-royal-950 flex items-center justify-center text-auric-200 overflow-hidden font-display text-3xl font-bold"></div>
           </div>
-          <label class="w-full py-2.5 px-3 clip-slant-sm bg-royal-900 hover:bg-royal-800 text-white font-tech text-xs font-bold uppercase tracking-wider cursor-pointer transition flex items-center justify-center gap-1.5">
+          <label class="w-full py-2.5 px-3 clip-slant-sm bg-royal-800 hover:bg-royal-700 border border-royal-500/40 text-white font-tech text-xs font-bold uppercase tracking-wider cursor-pointer transition flex items-center justify-center gap-1.5">
             <i data-lucide="upload" class="w-4 h-4 text-auric-200"></i> Choose Image File
             <input id="editPhotoFileInput" type="file" accept="image/*" class="hidden" />
           </label>
-          <input id="editPhotoUrlInput" type="url" placeholder="Or paste image URL (https://...)" class="w-full px-3 py-2 bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-royal-600" />
+          <input id="editPhotoUrlInput" type="url" placeholder="Or paste image URL (https://...)" class="w-full px-3 py-2 bg-[#040C24] border border-royal-700/80 text-xs text-white placeholder-royal-200/40 focus:outline-none focus:border-auric-400" />
         </div>
         <div class="flex justify-between gap-2 pt-1">
-          <button id="removeEditPhotoBtn" class="px-3.5 py-2 clip-slant-sm bg-slate-100 hover:bg-slate-200 text-slate-700 font-tech text-xs font-bold uppercase tracking-wider transition">Remove</button>
+          <button id="removeEditPhotoBtn" class="px-3.5 py-2 clip-slant-sm bg-white/10 hover:bg-white/20 text-white font-tech text-xs font-bold uppercase tracking-wider transition">Remove</button>
           <button id="saveEditPhotoBtn" class="px-5 py-2 clip-slant-sm gold-metal hover:brightness-110 text-royal-950 font-tech text-xs font-extrabold uppercase tracking-wider shadow-sm transition">Save Photo</button>
         </div>
       </div>
@@ -877,7 +879,7 @@
         reader.onload = ev => {
           const img = new Image();
           img.onload = () => {
-            const maxDim = 256;
+            const maxDim = 480;
             const canvas = document.createElement('canvas');
             const scale = Math.min(maxDim / img.width, maxDim / img.height, 1);
             canvas.width = Math.max(1, Math.round(img.width * scale));
@@ -1040,6 +1042,10 @@
         return state.teams.find(t => t.id === teamId) || null;
       }
 
+      function isBidderLocked() {
+        return sync.enabled && sync.role === 'bidder';
+      }
+
       // ---- Sound Effects ----
       function initAudio() {
         if (!audioCtx) {
@@ -1086,7 +1092,7 @@
         const container = document.getElementById('toastContainer');
         const colors = {
           info: 'bg-royal-950 border-l-4 border-l-auric-400 text-white',
-          success: 'bg-white border-l-4 border-l-auric-500 text-royal-950 border border-slate-200',
+          success: 'bg-royal-900 border-l-4 border-l-auric-400 text-white border border-auric-400/40',
           warn: 'bg-auric-50 border-l-4 border-l-auric-500 text-royal-950 border border-auric-200',
           error: 'bg-royal-950 border-l-4 border-l-red-500 text-red-100'
         };
@@ -1133,6 +1139,7 @@
       }
 
       function startOrToggleBlock() {
+        if (isBidderLocked()) return;
         const player = getCurrentPlayer();
         if (!player) {
           showToast('No upcoming players in the pool. Add players first.', 'warn');
@@ -1160,6 +1167,7 @@
       }
 
       function resetCountdown() {
+        if (isBidderLocked()) return;
         const dur = (state.config.timerSeconds || 10) * 1000;
         state.auction.timeLeftMs = dur;
         state.auction.timerEndsAt = Date.now() + dur;
@@ -1230,6 +1238,7 @@
       }
 
       function undoLastBid() {
+        if (isBidderLocked()) return;
         if (state.auction.bidHistory.length === 0) {
           showToast('No bids to undo for this player.', 'warn');
           return;
@@ -1250,6 +1259,7 @@
       }
 
       function finalizeCurrentPlayer(forceType = null) {
+        if (isBidderLocked()) return;
         const player = getCurrentPlayer();
         if (!player) return;
         state.auction.isRunning = false;
@@ -1302,6 +1312,7 @@
       }
 
       function loadNextPlayer(specificId = null) {
+        if (isBidderLocked()) return;
         let next = null;
         if (specificId) {
           next = state.players.find(p => p.id === specificId);
@@ -1406,11 +1417,11 @@
         const fbMsg = document.getElementById('syncFeedback');
         if (!url.startsWith('https://')) {
           fbMsg.textContent = 'Paste the Firebase URL first.';
-          fbMsg.className = 'text-[11px] text-red-600 font-semibold';
+          fbMsg.className = 'text-[11px] text-red-400 font-semibold';
           return;
         }
         fbMsg.textContent = 'Loading teams from room ' + room + '...';
-        fbMsg.className = 'text-[11px] text-royal-700 font-semibold';
+        fbMsg.className = 'text-[11px] text-auric-200 font-semibold';
         try {
           const res = await fetch(`${url}/auctions/${encodeURIComponent(room)}/meta/teams.json`, { cache: 'no-store' });
           if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -1419,14 +1430,14 @@
             const fbSel = document.getElementById('fbTeamSelect');
             fbSel.innerHTML = remoteTeams.map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)}</option>`).join('');
             fbMsg.textContent = `Loaded ${remoteTeams.length} teams from room ${room}. Pick yours and connect!`;
-            fbMsg.className = 'text-[11px] text-emerald-700 font-semibold';
+            fbMsg.className = 'text-[11px] text-emerald-400 font-semibold';
           } else {
             fbMsg.textContent = 'No active host found in room ' + room + ' yet. Ask the Host to connect first.';
             fbMsg.className = 'text-[11px] text-amber-700 font-semibold';
           }
         } catch (e) {
           fbMsg.textContent = 'Could not load room teams. Check the URL and Firebase test-mode rules.';
-          fbMsg.className = 'text-[11px] text-red-600 font-semibold';
+          fbMsg.className = 'text-[11px] text-red-400 font-semibold';
         }
       }
 
@@ -1530,12 +1541,12 @@
 
         if (!url.startsWith('https://') || (!url.includes('firebaseio.com') && !url.includes('firebasedatabase.app'))) {
           fbMsg.textContent = 'Enter a valid https:// Firebase Realtime Database URL.';
-          fbMsg.className = 'text-[11px] text-red-600 font-semibold';
+          fbMsg.className = 'text-[11px] text-red-400 font-semibold';
           return;
         }
 
         fbMsg.textContent = 'Connecting to Firebase...';
-        fbMsg.className = 'text-[11px] text-royal-700 font-semibold';
+        fbMsg.className = 'text-[11px] text-auric-200 font-semibold';
 
         try {
           const testRes = await fetch(`${url}/auctions/${encodeURIComponent(room)}/ping.json`, {
@@ -1600,12 +1611,13 @@
 
           startSyncPolling();
           updateSyncBadge();
-          renderAll();
+          if (role === 'bidder') switchTab('stage');
+          else renderAll();
           document.getElementById('syncModal').classList.add('hidden');
           showToast(`Connected as ${role.toUpperCase()} in room ${room}`, 'success');
         } catch (err) {
           fbMsg.textContent = err.message || 'Connection failed. Check URL and Firebase Realtime Database Rules.';
-          fbMsg.className = 'text-[11px] text-red-600 font-semibold';
+          fbMsg.className = 'text-[11px] text-red-400 font-semibold';
         }
       }
 
@@ -1704,7 +1716,7 @@
           const rpWrap = document.getElementById('resultPhotoWrap');
           const rpInner = document.getElementById('resultPhotoInner');
           if (r.playerPhoto) {
-            rpInner.innerHTML = `<img src="${escapeHtml(r.playerPhoto)}" alt="${escapeHtml(r.playerName)}" class="w-full h-full object-cover" onerror="document.getElementById('resultPhotoWrap').classList.add('hidden');" />`;
+            rpInner.innerHTML = `<img src="${escapeHtml(r.playerPhoto)}" alt="${escapeHtml(r.playerName)}" class="w-full h-full object-cover object-top" onerror="document.getElementById('resultPhotoWrap').classList.add('hidden');" />`;
             rpWrap.classList.remove('hidden');
           } else {
             rpWrap.classList.add('hidden');
@@ -1729,7 +1741,7 @@
         if (player) {
           const av = document.getElementById('playerAvatar');
           if (player.photo && player.photo.trim()) {
-            av.innerHTML = `<img src="${escapeHtml(player.photo.trim())}" alt="${escapeHtml(player.name)}" class="w-full h-full object-cover" onerror="this.parentElement.textContent='${escapeHtml(getInitials(player.name))}';" />`;
+            av.innerHTML = `<img src="${escapeHtml(player.photo.trim())}" alt="${escapeHtml(player.name)}" class="w-full h-full object-cover object-top" onerror="this.parentElement.textContent='${escapeHtml(getInitials(player.name))}';" />`;
           } else {
             av.textContent = getInitials(player.name);
           }
@@ -1787,17 +1799,17 @@
         const logEl = document.getElementById('bidLogList');
         document.getElementById('bidCountBadge').textContent = `${state.auction.bidHistory.length} bid${state.auction.bidHistory.length === 1 ? '' : 's'}`;
         if (state.auction.bidHistory.length === 0) {
-          logEl.innerHTML = `<div class="text-center py-12 text-xs text-slate-400 font-medium">Bids for the current player will appear here.</div>`;
+          logEl.innerHTML = `<div class="text-center py-12 text-xs text-royal-200/60 font-medium">Bids for the current player will appear here.</div>`;
         } else {
           logEl.innerHTML = state.auction.bidHistory.map((b, i) => `
-            <div class="clip-chamfer-sm flex items-center justify-between gap-2 px-3.5 py-2.5 border-l-4 ${i === 0 ? 'bg-royal-900 text-white border-l-auric-400 shadow-md' : 'bg-slate-50 text-slate-800 border-l-royal-600/40'}">
+            <div class="clip-chamfer-sm flex items-center justify-between gap-2 px-3.5 py-2.5 border-l-4 ${i === 0 ? 'bg-gradient-to-r from-royal-700/90 to-royal-900 text-white border-l-auric-400 shadow-md' : 'bg-[#040C24]/90 text-royal-100 border-l-royal-500/50'}">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="w-2.5 h-2.5 shrink-0" style="background:${b.teamColor}"></span>
+                <span class="w-2.5 h-2.5 shrink-0 ring-1 ring-white/40" style="background:${b.teamColor}"></span>
                 <span class="font-tech text-xs font-bold uppercase tracking-wide truncate">${escapeHtml(b.teamName)}</span>
               </div>
               <div class="text-right shrink-0">
-                <p class="font-display text-sm font-bold ${i === 0 ? 'text-auric-200' : 'text-royal-900'}">${formatMoney(b.amount)}</p>
-                <p class="text-[10px] ${i === 0 ? 'text-royal-200' : 'text-slate-400'}">${b.time}</p>
+                <p class="font-display text-sm font-bold ${i === 0 ? 'text-auric-200' : 'text-auric-400'}">${formatMoney(b.amount)}</p>
+                <p class="text-[10px] ${i === 0 ? 'text-royal-100' : 'text-royal-200/60'}">${b.time}</p>
               </div>
             </div>
           `).join('');
@@ -1836,26 +1848,26 @@
           const pursePct = Math.min(100, Math.max(0, (team.purseRemaining / Math.max(1, state.config.purseLimit)) * 100));
 
           return `
-            <div class="p-[1.5px] clip-chamfer-sm transition ${isLeader ? 'gold-metal shadow-lg' : 'bg-gradient-to-b from-royal-700/30 to-slate-300/60 hover:from-auric-500 hover:to-royal-600'}">
-              <div class="clip-chamfer-sm h-full flex flex-col justify-between ${isLeader ? 'bg-gradient-to-b from-royal-900 to-royal-950 text-white' : 'bg-white text-slate-900'}">
-                <!-- Top Trapezoid Team Strip -->
+            <div class="p-[1.5px] clip-chamfer-sm transition ${isLeader ? 'gold-metal shadow-lg' : 'bg-gradient-to-b from-royal-500/45 to-royal-800/70 hover:from-auric-400 hover:to-royal-500'}">
+              <div class="clip-chamfer-sm h-full flex flex-col justify-between ${isLeader ? 'bg-gradient-to-b from-royal-700 via-royal-800 to-royal-950 text-white' : 'bg-gradient-to-b from-[#0E245A] to-[#071436] text-white'}">
+                <!-- Top Team Strip -->
                 <div class="h-1.5 w-full" style="background:${isLeader ? 'linear-gradient(90deg,#FFF3B0,#D4A017)' : team.color}"></div>
                 <div class="p-3 flex flex-col justify-between flex-1 gap-2.5">
                   <div>
                     <div class="flex items-center justify-between gap-1.5 mb-1">
-                      <h4 class="font-tech text-xs font-extrabold uppercase tracking-wide truncate ${isLeader ? 'text-auric-200' : 'text-royal-950'}" title="${escapeHtml(team.name)}">${escapeHtml(team.name)}</h4>
-                      <span class="font-tech text-[10px] font-bold px-1.5 py-0.5 shrink-0 ${isLeader ? 'bg-white/10 text-white' : 'bg-royal-50 text-royal-800'}">${squadCount}/${state.config.maxPlayers}</span>
+                      <h4 class="font-tech text-xs font-extrabold uppercase tracking-wide truncate ${isLeader ? 'text-auric-200' : 'text-white'}" title="${escapeHtml(team.name)}">${escapeHtml(team.name)}</h4>
+                      <span class="font-tech text-[10px] font-bold px-1.5 py-0.5 shrink-0 ${isLeader ? 'bg-auric-400/20 text-auric-200' : 'bg-white/10 text-royal-200'}">${squadCount}/${state.config.maxPlayers}</span>
                     </div>
-                    <p class="text-[11px] mb-1.5 ${isLeader ? 'text-royal-200' : 'text-slate-500'}">Purse: <strong class="${isLeader ? 'text-white' : 'text-royal-950'}">${formatMoney(team.purseRemaining)}</strong></p>
-                    <div class="w-full h-1 ${isLeader ? 'bg-white/15' : 'bg-slate-200'} overflow-hidden">
-                      <div class="h-full" style="width:${pursePct}%; background:${isLeader ? '#F0C445' : '#1D4ED8'}"></div>
+                    <p class="text-[11px] mb-1.5 text-royal-200/80">Purse: <strong class="${isLeader ? 'text-auric-200' : 'text-white'}">${formatMoney(team.purseRemaining)}</strong></p>
+                    <div class="w-full h-1 bg-white/15 overflow-hidden">
+                      <div class="h-full" style="width:${pursePct}%; background:${isLeader ? '#F0C445' : 'linear-gradient(90deg,#3B82F6,#F0C445)'}"></div>
                     </div>
                   </div>
                   <button data-bid-team="${team.id}" ${disabled ? 'disabled' : ''} class="w-full py-2 px-2 clip-slant-sm font-tech text-xs font-extrabold uppercase tracking-wider transition ${
                     isLeader
                       ? 'gold-metal text-royal-950 cursor-default'
                       : disabled
-                        ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                        ? 'bg-[#040B1F] text-royal-200/35 border border-white/10 cursor-not-allowed'
                         : 'blue-btn text-white shadow-sm active:scale-95'
                   }">
                     ${btnText}
@@ -1870,32 +1882,32 @@
       function renderPlayersTab() {
         document.querySelectorAll('.pool-filter-btn').forEach(btn => {
           const active = btn.dataset.filter === poolFilter;
-          btn.className = `pool-filter-btn clip-slant-sm px-3.5 py-1 text-xs font-tech font-bold uppercase tracking-wider transition ${active ? 'bg-royal-900 text-auric-200 shadow-sm' : 'text-slate-600 hover:text-royal-950'}`;
+          btn.className = `pool-filter-btn clip-slant-sm px-3.5 py-1 text-xs font-tech font-bold uppercase tracking-wider transition ${active ? 'gold-metal text-royal-950 shadow-sm' : 'text-royal-200 hover:text-white'}`;
         });
 
         const tbody = document.getElementById('playerTableBody');
         const filtered = state.players.filter(p => poolFilter === 'all' ? true : p.status === poolFilter);
 
         if (filtered.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-xs text-slate-400">No players match this filter.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-xs text-royal-200/60">No players match this filter.</td></tr>`;
           return;
         }
 
         tbody.innerHTML = filtered.map(p => {
           const isCurrent = p.id === state.auction.currentPlayerId;
           const buyer = p.soldTo ? getTeamById(p.soldTo) : null;
-          let statusHtml = `<span class="clip-slant-sm inline-block px-2.5 py-0.5 text-[11px] font-tech font-bold uppercase tracking-wider bg-royal-50 text-royal-800">Upcoming</span>`;
+          let statusHtml = `<span class="clip-slant-sm inline-block px-2.5 py-0.5 text-[11px] font-tech font-bold uppercase tracking-wider bg-royal-800/80 text-royal-100">Upcoming</span>`;
           if (p.status === 'sold') {
-            statusHtml = `<span class="clip-slant-sm inline-block px-2.5 py-0.5 text-[11px] font-tech font-bold uppercase tracking-wider bg-auric-100 text-royal-950">Sold ${formatMoney(p.soldPrice)} (${buyer ? escapeHtml(buyer.name) : ''})</span>`;
+            statusHtml = `<span class="clip-slant-sm inline-block px-2.5 py-0.5 text-[11px] font-tech font-extrabold uppercase tracking-wider gold-metal text-royal-950">Sold ${formatMoney(p.soldPrice)} (${buyer ? escapeHtml(buyer.name) : ''})</span>`;
           } else if (p.status === 'unsold') {
-            statusHtml = `<span class="clip-slant-sm inline-block px-2.5 py-0.5 text-[11px] font-tech font-bold uppercase tracking-wider bg-slate-200 text-slate-600">Unsold</span>`;
+            statusHtml = `<span class="clip-slant-sm inline-block px-2.5 py-0.5 text-[11px] font-tech font-bold uppercase tracking-wider bg-white/10 text-slate-300">Unsold</span>`;
           }
 
           return `
-            <tr class="hover:bg-royal-50/50 transition ${isCurrent ? 'bg-auric-50' : ''}">
-              <td class="py-2.5 px-3 font-bold text-royal-950">
+            <tr class="hover:bg-royal-800/40 transition ${isCurrent ? 'bg-auric-500/15' : ''}">
+              <td class="py-2.5 px-3 font-bold text-white">
                 <div class="flex items-center gap-2.5">
-                  <div class="w-8 h-8 clip-chamfer-sm bg-royal-900 border border-auric-400/60 flex items-center justify-center text-[11px] font-bold text-auric-200 overflow-hidden shrink-0">
+                  <div class="w-9 h-9 clip-chamfer-sm bg-royal-900 border border-auric-400/60 flex items-center justify-center text-[11px] font-bold text-auric-200 overflow-hidden shrink-0">
                     ${renderAvatarHtml(p, '')}
                   </div>
                   <div class="min-w-0">
@@ -1904,19 +1916,19 @@
                   </div>
                 </div>
               </td>
-              <td class="py-2.5 px-2 text-slate-600 font-medium">${escapeHtml(p.role)}</td>
-              <td class="py-2.5 px-2 text-slate-500">${p.nation ? escapeHtml(p.nation) : '<span class="text-slate-300">—</span>'}</td>
-              <td class="py-2.5 px-2 font-display font-bold text-auric-700">${formatMoney(p.basePrice)}</td>
+              <td class="py-2.5 px-2 text-royal-100 font-medium">${escapeHtml(p.role)}</td>
+              <td class="py-2.5 px-2 text-royal-200/80">${p.nation ? escapeHtml(p.nation) : '<span class="text-royal-200/35">—</span>'}</td>
+              <td class="py-2.5 px-2 font-display font-bold text-auric-400">${formatMoney(p.basePrice)}</td>
               <td class="py-2.5 px-2">${statusHtml}</td>
-              <td class="py-2.5 px-3 text-right whitespace-nowrap">
-                <button data-edit-photo="${p.id}" class="p-1.5 bg-royal-50 hover:bg-auric-100 text-royal-800 border border-royal-200 mr-1 transition" title="Add / Edit Photo">
+              ${isBidderLocked() ? '' : `<td class="py-2.5 px-3 text-right whitespace-nowrap">
+                <button data-edit-photo="${p.id}" class="p-1.5 bg-royal-800/80 hover:bg-auric-500/25 text-auric-200 border border-royal-600/60 mr-1 transition" title="Add / Edit Photo">
                   <i data-lucide="camera" class="w-3.5 h-3.5"></i>
                 </button>
                 ${p.status !== 'sold' ? `<button data-put-block="${p.id}" class="clip-slant-sm px-3 py-1 blue-btn text-white font-tech text-[11px] font-bold uppercase tracking-wider mr-1 transition">Auction Now</button>` : ''}
-                <button data-del-player="${p.id}" class="p-1.5 bg-slate-100 hover:bg-red-100 text-slate-500 hover:text-red-700 transition" title="Delete Player">
+                <button data-del-player="${p.id}" class="p-1.5 bg-white/10 hover:bg-red-900/70 text-slate-300 hover:text-red-200 transition" title="Delete Player">
                   <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                 </button>
-              </td>
+              </td>`}
             </tr>
           `;
         }).join('');
@@ -1943,29 +1955,29 @@
                 <div class="p-4 flex flex-col gap-3 flex-1">
                   <div class="space-y-1.5">
                     <div class="flex justify-between text-xs">
-                      <span class="text-slate-500">Remaining: <strong class="text-royal-900">${formatMoney(team.purseRemaining)}</strong></span>
-                      <span class="text-slate-400">Spent: ${formatMoney(spent)}</span>
+                      <span class="text-royal-200/80">Remaining: <strong class="text-white">${formatMoney(team.purseRemaining)}</strong></span>
+                      <span class="text-royal-200/60">Spent: ${formatMoney(spent)}</span>
                     </div>
-                    <div class="w-full h-1.5 bg-slate-200 overflow-hidden">
-                      <div class="h-full" style="width:${pct}%; background:linear-gradient(90deg,#1D4ED8,#D4A017)"></div>
+                    <div class="w-full h-1.5 bg-white/15 overflow-hidden">
+                      <div class="h-full" style="width:${pct}%; background:linear-gradient(90deg,#3B82F6,#F0C445)"></div>
                     </div>
                   </div>
 
-                  <div class="border-t border-slate-200 pt-2.5 space-y-1.5 max-h-56 overflow-y-auto">
+                  <div class="border-t border-white/15 pt-2.5 space-y-1.5 max-h-56 overflow-y-auto">
                     ${squad.length === 0
-                      ? `<p class="text-xs text-slate-400 py-3 text-center">No players acquired yet.</p>`
+                      ? `<p class="text-xs text-royal-200/50 py-3 text-center">No players acquired yet.</p>`
                       : squad.map(p => `
-                        <div class="flex items-center justify-between text-xs bg-slate-50 border-l-2 border-l-royal-600 px-2.5 py-1.5">
+                        <div class="flex items-center justify-between text-xs bg-[#040C24]/90 border-l-2 border-l-auric-400 px-2.5 py-1.5">
                           <div class="flex items-center gap-2 min-w-0">
                             <div class="w-6 h-6 clip-chamfer-sm bg-royal-900 flex items-center justify-center text-[10px] font-bold text-auric-200 overflow-hidden shrink-0">
                               ${renderAvatarHtml(p, '')}
                             </div>
                             <div class="min-w-0 truncate">
-                              <span class="font-bold text-royal-950">${escapeHtml(p.name)}</span>
-                              <span class="text-[10px] text-slate-500 ml-1">${escapeHtml(p.role)}${p.nation ? ' • ' + escapeHtml(p.nation) : ''}</span>
+                              <span class="font-bold text-white">${escapeHtml(p.name)}</span>
+                              <span class="text-[10px] text-royal-200/70 ml-1">${escapeHtml(p.role)}${p.nation ? ' • ' + escapeHtml(p.nation) : ''}</span>
                             </div>
                           </div>
-                          <span class="font-display font-bold text-auric-700 shrink-0 ml-2">${formatMoney(p.soldPrice)}</span>
+                          <span class="font-display font-bold text-auric-400 shrink-0 ml-2">${formatMoney(p.soldPrice)}</span>
                         </div>
                       `).join('')}
                   </div>
@@ -1988,10 +2000,10 @@
 
         const editor = document.getElementById('teamNamesEditor');
         editor.innerHTML = state.teams.map((t, idx) => `
-          <div class="flex items-center gap-2 bg-slate-50 p-2 border border-slate-200 border-l-4" style="border-left-color:${t.color}">
+          <div class="flex items-center gap-2 bg-[#040C24]/90 p-2 border border-royal-700/70 border-l-4" style="border-left-color:${t.color}">
             <input type="color" data-team-color="${t.id}" value="${t.color}" class="w-7 h-7 cursor-pointer bg-transparent border-0 shrink-0" />
-            <span class="font-tech text-xs font-extrabold text-royal-900 w-6">#${idx + 1}</span>
-            <input type="text" data-team-name="${t.id}" value="${escapeHtml(t.name)}" class="flex-1 min-w-0 bg-white border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:outline-none focus:border-royal-600" />
+            <span class="font-tech text-xs font-extrabold text-auric-200 w-6">#${idx + 1}</span>
+            <input type="text" data-team-name="${t.id}" value="${escapeHtml(t.name)}" class="flex-1 min-w-0 bg-[#071333] border border-royal-700/80 px-2.5 py-1.5 text-xs font-semibold text-white focus:outline-none focus:border-auric-400" />
           </div>
         `).join('');
 
@@ -2000,13 +2012,14 @@
       }
 
       function switchTab(tab) {
+        if (isBidderLocked() && tab === 'settings') tab = 'stage';
         activeTab = tab;
         ['stage', 'players', 'teams', 'settings'].forEach(t => {
           document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
         });
         document.querySelectorAll('.tab-btn').forEach(btn => {
           const isAct = btn.dataset.tab === tab;
-          btn.classList.toggle('bg-white', isAct);
+          btn.classList.toggle('gold-metal', isAct);
           btn.classList.toggle('text-royal-950', isAct);
           btn.classList.toggle('shadow-md', isAct);
           btn.classList.toggle('text-royal-200', !isAct);
@@ -2017,7 +2030,30 @@
         renderAll();
       }
 
+      function applyBidderLocks() {
+        const locked = isBidderLocked();
+        document.querySelectorAll('[data-tab="settings"]').forEach(btn => {
+          btn.classList.toggle('hidden', locked);
+        });
+        const addPanel = document.getElementById('addPlayerPanel');
+        const tablePanel = document.getElementById('playerTablePanel');
+        const poolActions = document.getElementById('poolHostActions');
+        const actionsHdr = document.getElementById('poolActionsHeader');
+        if (addPanel) addPanel.classList.toggle('hidden', locked);
+        if (poolActions) poolActions.classList.toggle('hidden', locked);
+        if (actionsHdr) actionsHdr.classList.toggle('hidden', locked);
+        if (tablePanel) {
+          tablePanel.classList.toggle('lg:col-span-8', !locked);
+          tablePanel.classList.toggle('lg:col-span-12', locked);
+        }
+        if (locked && activeTab === 'settings') {
+          switchTab('stage');
+          return;
+        }
+      }
+
       function renderAll() {
+        applyBidderLocks();
         renderStage();
         if (activeTab === 'players') renderPlayersTab();
         if (activeTab === 'teams') renderTeamsTab();
@@ -2101,6 +2137,7 @@
 
       document.getElementById('addPlayerForm').addEventListener('submit', e => {
         e.preventDefault();
+        if (isBidderLocked()) return;
         const name = document.getElementById('inPlayerName').value.trim();
         const role = document.getElementById('inPlayerRole').value;
         const nation = document.getElementById('inPlayerNation').value.trim();
@@ -2351,6 +2388,7 @@
       });
 
       document.getElementById('applyRulesBtn').addEventListener('click', () => {
+        if (isBidderLocked()) return;
         const newCount = Math.min(20, Math.max(2, Number(document.getElementById('cfgTeamCount').value) || 12));
         const newPurse = Math.max(100, Number(document.getElementById('cfgPurseLimit').value) || 10000);
         const newMax = Math.min(30, Math.max(1, Number(document.getElementById('cfgMaxPlayers').value) || 15));
@@ -2395,6 +2433,7 @@
       });
 
       document.getElementById('teamNamesEditor').addEventListener('input', e => {
+        if (isBidderLocked()) return;
         if (e.target.dataset.teamName) {
           const t = getTeamById(e.target.dataset.teamName);
           if (t) {
@@ -2411,6 +2450,7 @@
       });
 
       document.getElementById('resetAuctionBtn').addEventListener('click', () => {
+        if (isBidderLocked()) return;
         openConfirm('Reset Auction Progress?', 'All sold/unsold players will return to Upcoming and team purses will reset to full.', () => {
           state.players.forEach(p => {
             p.status = 'upcoming';
@@ -2474,7 +2514,9 @@
           if (qFb) {
             document.getElementById('fbUrlInput').value = qFb;
             if (qRoom) document.getElementById('fbRoomInput').value = qRoom;
-            document.getElementById('fbRoleSelect').value = 'bidder';
+            const roleSel = document.getElementById('fbRoleSelect');
+            roleSel.value = 'bidder';
+            roleSel.disabled = true;
             document.getElementById('fbTeamSelectWrap').classList.remove('hidden');
             document.getElementById('syncModal').classList.remove('hidden');
             fetchRoomTeamsPreview();
