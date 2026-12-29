@@ -1,0 +1,2222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premier League Player Auction — Broadcast Edition</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Oswald', 'Rajdhani', 'sans-serif'],
+            tech: ['Rajdhani', 'Inter', 'sans-serif']
+          },
+          colors: {
+            royal: {
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              200: '#BFDBFE',
+              500: '#2563EB',
+              600: '#1D4ED8',
+              700: '#1E40AF',
+              800: '#102A70',
+              900: '#091A4A',
+              950: '#040C26'
+            },
+            auric: {
+              50: '#FFFDF0',
+              100: '#FEF5CC',
+              200: '#FDE68A',
+              400: '#F0C445',
+              500: '#D4A017',
+              600: '#B07D0B',
+              700: '#855A05'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #EEF3FA;
+      background-image:
+        linear-gradient(135deg, rgba(16, 42, 112, 0.06) 0%, rgba(255, 255, 255, 0.9) 42%, rgba(212, 160, 23, 0.08) 100%),
+        repeating-linear-gradient(-45deg, rgba(16, 42, 112, 0.025) 0px, rgba(16, 42, 112, 0.025) 1px, transparent 1px, transparent 18px);
+      color: #0F172A;
+      min-height: 100vh;
+    }
+
+    .font-display { font-family: 'Oswald', 'Rajdhani', sans-serif; }
+    .font-tech { font-family: 'Rajdhani', 'Inter', sans-serif; }
+
+    /* Metallic Gold & Royal Blue Gradients */
+    .gold-metal {
+      background: linear-gradient(135deg, #FFF3B0 0%, #EAB308 38%, #CA8A04 72%, #8F5E06 100%);
+    }
+    .gold-metal-h {
+      background: linear-gradient(90deg, #9A6B0A 0%, #EAB308 25%, #FFF2A6 50%, #EAB308 75%, #9A6B0A 100%);
+    }
+    .gold-text {
+      background: linear-gradient(180deg, #FFF8CC 0%, #F5C842 48%, #C68B10 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .blue-broadcast-bg {
+      background:
+        linear-gradient(125deg, rgba(255, 243, 176, 0.10) 0%, transparent 34%),
+        linear-gradient(-55deg, rgba(37, 99, 235, 0.32) 0%, transparent 48%),
+        linear-gradient(140deg, #0D2D82 0%, #071949 52%, #030A20 100%);
+    }
+    .blue-btn {
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 50%, #102A70 100%);
+    }
+    .blue-btn:hover {
+      background: linear-gradient(135deg, #3B82F6 0%, #2563EB 50%, #1E40AF 100%);
+    }
+
+    /* Sharp Broadcast Geometry (Trapezoids, Chamfers, Slants) */
+    .clip-chamfer-lg {
+      clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
+    }
+    .clip-chamfer {
+      clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+    }
+    .clip-chamfer-sm {
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    }
+    .clip-trapezoid-bottom {
+      clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 18px 100%);
+    }
+    .clip-trapezoid-top {
+      clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 100%, 0 100%);
+    }
+    .clip-slant {
+      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    }
+    .clip-slant-sm {
+      clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+    }
+
+    /* Beveled Broadcast Panel Wrappers */
+    .frame-gold-lg {
+      padding: 2px;
+      background: linear-gradient(135deg, #FFF3B0 0%, #D4A017 35%, #1D4ED8 68%, #F0C445 100%);
+      filter: drop-shadow(0 20px 32px rgba(9, 26, 74, 0.28));
+    }
+    .frame-card {
+      padding: 1.5px;
+      background: linear-gradient(135deg, rgba(212, 160, 23, 0.65) 0%, rgba(29, 78, 216, 0.25) 55%, rgba(212, 160, 23, 0.45) 100%);
+      filter: drop-shadow(0 8px 18px rgba(9, 26, 74, 0.08));
+    }
+    .frame-card-inner {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    }
+
+    .pulse-danger {
+      animation: pulseDanger 0.6s infinite alternate;
+    }
+    @keyframes pulseDanger {
+      from { filter: drop-shadow(0 0 0 rgba(239, 68, 68, 0.6)); }
+      to { filter: drop-shadow(0 0 16px rgba(239, 68, 68, 0.85)); }
+    }
+    .stamp-in {
+      animation: stampIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes stampIn {
+      0% { transform: scale(2.1) rotate(-10deg); opacity: 0; }
+      100% { transform: scale(1) rotate(-4deg); opacity: 1; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #E2E8F0; }
+    ::-webkit-scrollbar-thumb { background: #1E40AF; }
+  </style>
+</head>
+<body class="antialiased selection:bg-royal-200 selection:text-royal-950">
+
+  <!-- Broadcast Top Header -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-royal-950 via-royal-900 to-royal-950 text-white shadow-xl">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Crest -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 clip-chamfer-sm gold-metal flex items-center justify-center shadow-lg shrink-0">
+          <i data-lucide="gavel" class="w-5 h-5 text-royal-950"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-display text-lg sm:text-xl font-bold tracking-widest uppercase text-white leading-none truncate">
+            PREMIER <span class="gold-text">AUCTION</span>
+          </h1>
+          <div class="flex items-center gap-2 text-[11px] text-royal-200 mt-0.5 font-tech tracking-wider uppercase">
+            <span id="syncStatusDot" class="inline-block w-2 h-2 bg-auric-400"></span>
+            <span id="syncStatusText" class="truncate font-semibold">Local Mode (12 Teams)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slanted Broadcast Tabs -->
+      <nav class="hidden md:flex items-center gap-1">
+        <button data-tab="stage" class="tab-btn clip-slant px-5 py-2 text-xs font-tech font-bold uppercase tracking-widest transition flex items-center gap-1.5">
+          <i data-lucide="flame" class="w-3.5 h-3.5"></i> Auction Stage
+        </button>
+        <button data-tab="players" class="tab-btn clip-slant px-5 py-2 text-xs font-tech font-bold uppercase tracking-widest transition flex items-center gap-1.5">
+          <i data-lucide="users" class="w-3.5 h-3.5"></i> Players <span id="navPlayerCount" class="px-1.5 py-0.2 bg-black/25 text-[10px]">0</span>
+        </button>
+        <button data-tab="teams" class="tab-btn clip-slant px-5 py-2 text-xs font-tech font-bold uppercase tracking-widest transition flex items-center gap-1.5">
+          <i data-lucide="shield" class="w-3.5 h-3.5"></i> Squads
+        </button>
+        <button data-tab="settings" class="tab-btn clip-slant px-5 py-2 text-xs font-tech font-bold uppercase tracking-widest transition flex items-center gap-1.5">
+          <i data-lucide="sliders" class="w-3.5 h-3.5"></i> Rules
+        </button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="soundToggleBtn" title="Toggle Sound Effects" class="p-2 clip-chamfer-sm bg-white/10 hover:bg-white/20 text-auric-200 transition">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+        <button id="openSyncModalBtn" class="px-4 py-2 clip-slant gold-metal hover:brightness-110 text-royal-950 font-tech text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 shadow-md transition">
+          <i data-lucide="radio" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Live Sync / Host</span>
+          <span class="sm:hidden">Sync</span>
+        </button>
+        <button id="mobileMenuBtn" class="md:hidden p-2 clip-chamfer-sm bg-white/10 text-white">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Metallic Gold Laser Trim -->
+    <div class="h-[3px] w-full gold-metal-h"></div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileNav" class="hidden md:hidden bg-royal-950 border-t border-auric-400/20 px-3 py-2 flex flex-wrap gap-1.5">
+      <button data-tab="stage" class="tab-btn clip-slant-sm flex-1 min-w-[110px] px-3 py-2 text-xs font-tech font-bold uppercase tracking-wider flex items-center justify-center gap-1.5">
+        <i data-lucide="flame" class="w-3.5 h-3.5"></i> Stage
+      </button>
+      <button data-tab="players" class="tab-btn clip-slant-sm flex-1 min-w-[110px] px-3 py-2 text-xs font-tech font-bold uppercase tracking-wider flex items-center justify-center gap-1.5">
+        <i data-lucide="users" class="w-3.5 h-3.5"></i> Players
+      </button>
+      <button data-tab="teams" class="tab-btn clip-slant-sm flex-1 min-w-[110px] px-3 py-2 text-xs font-tech font-bold uppercase tracking-wider flex items-center justify-center gap-1.5">
+        <i data-lucide="shield" class="w-3.5 h-3.5"></i> Squads
+      </button>
+      <button data-tab="settings" class="tab-btn clip-slant-sm flex-1 min-w-[110px] px-3 py-2 text-xs font-tech font-bold uppercase tracking-wider flex items-center justify-center gap-1.5">
+        <i data-lucide="sliders" class="w-3.5 h-3.5"></i> Rules
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-6 pb-16">
+
+    <!-- TAB 1: AUCTION STAGE -->
+    <section id="view-stage" class="space-y-6">
+      <!-- Sharp Chamfered Broadcast KPI Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+        <div class="frame-card clip-chamfer-sm">
+          <div class="frame-card-inner clip-chamfer-sm p-3.5 flex items-center justify-between border-l-4 border-l-royal-700">
+            <div>
+              <p class="font-tech text-[11px] uppercase tracking-widest text-slate-500 font-bold">Upcoming</p>
+              <p id="statUpcoming" class="font-display text-2xl font-bold text-royal-950 leading-tight">0</p>
+            </div>
+            <div class="w-9 h-9 clip-chamfer-sm bg-royal-50 text-royal-700 flex items-center justify-center">
+              <i data-lucide="list-ordered" class="w-4 h-4"></i>
+            </div>
+          </div>
+        </div>
+        <div class="frame-card clip-chamfer-sm">
+          <div class="frame-card-inner clip-chamfer-sm p-3.5 flex items-center justify-between border-l-4 border-l-auric-500">
+            <div>
+              <p class="font-tech text-[11px] uppercase tracking-widest text-slate-500 font-bold">Sold</p>
+              <p id="statSold" class="font-display text-2xl font-bold text-royal-700 leading-tight">0</p>
+            </div>
+            <div class="w-9 h-9 clip-chamfer-sm bg-auric-50 text-auric-600 flex items-center justify-center">
+              <i data-lucide="trophy" class="w-4 h-4"></i>
+            </div>
+          </div>
+        </div>
+        <div class="frame-card clip-chamfer-sm">
+          <div class="frame-card-inner clip-chamfer-sm p-3.5 flex items-center justify-between border-l-4 border-l-slate-400">
+            <div>
+              <p class="font-tech text-[11px] uppercase tracking-widest text-slate-500 font-bold">Unsold</p>
+              <p id="statUnsold" class="font-display text-2xl font-bold text-slate-700 leading-tight">0</p>
+            </div>
+            <div class="w-9 h-9 clip-chamfer-sm bg-slate-100 text-slate-600 flex items-center justify-center">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            </div>
+          </div>
+        </div>
+        <div class="frame-card clip-chamfer-sm">
+          <div class="frame-card-inner clip-chamfer-sm p-3.5 flex items-center justify-between border-l-4 border-l-auric-500">
+            <div>
+              <p class="font-tech text-[11px] uppercase tracking-widest text-slate-500 font-bold">Total Spent</p>
+              <p id="statSpent" class="font-display text-2xl font-bold text-auric-600 leading-tight">₹0 L</p>
+            </div>
+            <div class="w-9 h-9 clip-chamfer-sm bg-auric-50 text-auric-600 flex items-center justify-center">
+              <i data-lucide="indian-rupee" class="w-4 h-4"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Broadcast Stage + Live Bid Ticker -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Royal Blue & Metallic Gold Broadcast Centerpiece -->
+        <div class="lg:col-span-8 frame-gold-lg clip-chamfer-lg">
+          <div id="auctionStageCard" class="blue-broadcast-bg clip-chamfer-lg p-5 sm:p-7 pt-10 sm:pt-11 relative overflow-hidden text-white h-full">
+            <!-- Top Center Hanging Trapezoid Broadcast Plate -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 z-10">
+              <div class="clip-trapezoid-bottom gold-metal px-10 py-1 text-royal-950 font-tech text-[11px] font-extrabold uppercase tracking-[0.22em] shadow-md whitespace-nowrap">
+                ● LIVE AUCTION BLOCK
+              </div>
+            </div>
+
+            <!-- Decorative Diagonal Stadium Beams -->
+            <div class="pointer-events-none absolute -right-12 -top-12 w-56 h-56 bg-royal-500/20 rotate-45"></div>
+            <div class="pointer-events-none absolute -left-16 bottom-0 w-44 h-44 bg-auric-400/10 rotate-45"></div>
+
+            <!-- Sold / Unsold Stamp Overlay -->
+            <div id="resultOverlay" class="hidden absolute inset-0 z-20 bg-royal-950/94 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
+              <div id="resultPhotoWrap" class="hidden p-[2px] gold-metal clip-chamfer-sm mb-3">
+                <div id="resultPhotoInner" class="w-24 h-24 clip-chamfer-sm overflow-hidden bg-royal-950"></div>
+              </div>
+              <div id="resultStamp" class="stamp-in clip-slant border-2 px-10 py-2.5 font-display text-4xl sm:text-5xl font-bold tracking-widest uppercase mb-4">
+                SOLD!
+              </div>
+              <p id="resultSubtext" class="font-display text-xl sm:text-2xl uppercase tracking-wide font-bold text-white mb-1"></p>
+              <p id="resultDetail" class="font-tech text-base text-auric-200 font-bold tracking-wider uppercase mb-6"></p>
+              <button id="nextAfterResultBtn" class="px-7 py-3 clip-slant gold-metal hover:brightness-110 text-royal-950 font-tech font-extrabold uppercase tracking-widest text-sm flex items-center gap-2 shadow-xl transition">
+                <i data-lucide="arrow-right" class="w-4 h-4"></i> Next Player on Block
+              </button>
+            </div>
+
+            <!-- Active Player Content -->
+            <div id="activePlayerArea" class="relative z-10">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pb-6 border-b border-white/15">
+                <div class="flex items-center gap-4 sm:gap-5 min-w-0">
+                  <!-- Sharp Chamfered Gold-Beveled Player Pedestal -->
+                  <div class="p-[2.5px] gold-metal clip-chamfer shrink-0 shadow-xl">
+                    <div id="playerAvatar" class="w-20 h-20 sm:w-24 sm:h-24 clip-chamfer bg-gradient-to-b from-royal-800 to-royal-950 flex items-center justify-center font-display text-3xl sm:text-4xl font-bold text-auric-200 overflow-hidden">
+                      AS
+                    </div>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                      <span id="playerRoleBadge" class="clip-slant-sm px-3 py-0.5 text-[11px] font-tech font-extrabold uppercase tracking-widest bg-white text-royal-950">Batter</span>
+                      <span id="playerNationBadge" class="clip-slant-sm px-3 py-0.5 text-[11px] font-tech font-bold uppercase tracking-widest bg-royal-600/80 text-white border border-royal-200/30">India</span>
+                    </div>
+                    <h2 id="playerName" class="font-display text-3xl sm:text-4xl font-bold text-white tracking-wider uppercase leading-none truncate">No Player Loaded</h2>
+                    <p class="font-tech text-xs sm:text-sm text-royal-200 mt-1.5 uppercase tracking-wider font-semibold">
+                      Base Price: <span id="playerBasePrice" class="text-auric-200 font-extrabold">₹0 L</span>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Sharp Chamfered 10s Countdown Module -->
+                <div id="timerBox" class="p-[1.5px] gold-metal clip-chamfer shrink-0">
+                  <div class="bg-royal-950/95 clip-chamfer px-4 py-2.5 flex sm:flex-col items-center justify-between sm:justify-center gap-2 min-w-[132px]">
+                    <div class="relative w-[76px] h-[76px] flex items-center justify-center">
+                      <svg class="w-[76px] h-[76px] -rotate-90" viewBox="0 0 80 80">
+                        <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="6"></circle>
+                        <circle id="timerRing" cx="40" cy="40" r="34" fill="none" stroke="#F0C445" stroke-width="6" stroke-dasharray="213.6" stroke-dashoffset="0" style="transition: stroke-dashoffset 80ms linear, stroke 150ms ease;"></circle>
+                      </svg>
+                      <div class="absolute inset-0 flex flex-col items-center justify-center">
+                        <span id="timerDisplay" class="font-display text-2xl font-bold tabular-nums text-white leading-none">10.0</span>
+                        <span class="font-tech text-[9px] font-bold uppercase tracking-widest text-auric-200">SEC</span>
+                      </div>
+                    </div>
+                    <span id="timerLabel" class="font-tech text-[11px] font-extrabold uppercase tracking-widest text-auric-200">Ready</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sharp Broadcast Lower-Third Scoreboard Bar -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-5">
+                <div class="bg-gradient-to-r from-royal-950/90 to-royal-900/75 clip-chamfer-sm border-l-4 border-l-auric-400 p-4 sm:p-5">
+                  <p class="font-tech text-[11px] uppercase tracking-[0.2em] text-auric-200 font-bold mb-0.5">Current Bid</p>
+                  <p id="currentBidDisplay" class="font-display text-4xl sm:text-5xl font-bold gold-text tabular-nums leading-tight">₹0 L</p>
+                  <p id="nextBidHint" class="font-tech text-xs text-royal-200 mt-1 uppercase tracking-wider font-semibold">Next Bid: ₹0 L</p>
+                </div>
+                <div class="bg-gradient-to-r from-royal-950/90 to-royal-900/75 clip-chamfer-sm border-l-4 border-l-white p-4 sm:p-5 flex flex-col justify-center">
+                  <p class="font-tech text-[11px] uppercase tracking-[0.2em] text-royal-200 font-bold mb-1">Highest Bidder</p>
+                  <div id="highestBidderBox" class="flex items-center gap-3">
+                    <span class="font-tech text-base font-semibold text-white/60 uppercase tracking-wide">Waiting for opening bid...</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slanted Auctioneer Command Strip -->
+              <div id="auctioneerControls" class="flex flex-wrap items-center gap-1.5 pt-4 border-t border-white/15">
+                <button id="startPauseBtn" class="px-4 py-2 clip-slant gold-metal hover:brightness-110 text-royal-950 font-tech font-extrabold uppercase tracking-wider text-xs flex items-center gap-1.5 shadow-md transition">
+                  <i data-lucide="play" class="w-3.5 h-3.5"></i> Start Block
+                </button>
+                <button id="resetTimerBtn" class="px-3.5 py-2 clip-slant-sm bg-white/10 hover:bg-white/20 text-white font-tech text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition">
+                  <i data-lucide="timer-reset" class="w-3.5 h-3.5 text-auric-200"></i> Reset 10s
+                </button>
+                <button id="undoBidBtn" class="px-3.5 py-2 clip-slant-sm bg-white/10 hover:bg-white/20 text-white font-tech text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition">
+                  <i data-lucide="undo-2" class="w-3.5 h-3.5 text-auric-200"></i> Undo
+                </button>
+                <div class="hidden xl:block flex-1"></div>
+                <button id="forceSoldBtn" class="px-4 py-2 clip-slant bg-white hover:bg-auric-50 text-royal-950 font-tech font-extrabold uppercase tracking-wider text-xs flex items-center gap-1.5 shadow-md transition">
+                  <i data-lucide="gavel" class="w-3.5 h-3.5 text-auric-600"></i> Hammer Sold
+                </button>
+                <button id="forceUnsoldBtn" class="px-3.5 py-2 clip-slant-sm bg-royal-950/90 hover:bg-red-900/80 text-red-200 border border-red-400/40 font-tech text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition">
+                  <i data-lucide="x-circle" class="w-3.5 h-3.5"></i> Unsold
+                </button>
+                <button id="skipPlayerBtn" class="px-3 py-2 clip-slant-sm bg-white/10 hover:bg-white/20 text-white font-tech text-xs font-bold uppercase tracking-wider flex items-center gap-1 transition">
+                  <i data-lucide="skip-forward" class="w-3.5 h-3.5"></i> Next
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sharp White Live Bid Ticker -->
+        <div class="lg:col-span-4 frame-card clip-chamfer">
+          <div class="frame-card-inner clip-chamfer p-5 flex flex-col h-full">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b-2 border-royal-900/10">
+              <h3 class="font-display text-base font-bold tracking-wider uppercase text-royal-950 flex items-center gap-2">
+                <i data-lucide="activity" class="w-4 h-4 text-auric-600"></i> Live Bid Ticker
+              </h3>
+              <span id="bidCountBadge" class="clip-slant-sm px-3 py-0.5 bg-royal-900 text-auric-200 font-tech text-[11px] font-bold uppercase tracking-wider">0 bids</span>
+            </div>
+            <div id="bidLogList" class="flex-1 overflow-y-auto max-h-[340px] space-y-2 pr-1">
+              <div class="text-center py-12 text-xs text-slate-400 font-medium">Bids for the current player will appear here.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bidder Paddles Section (12+ Simultaneous Bidders) -->
+      <div class="frame-card clip-chamfer">
+        <div class="frame-card-inner clip-chamfer p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-royal-900/10">
+            <div>
+              <h3 class="font-display text-lg font-bold tracking-wider uppercase text-royal-950 flex items-center gap-2">
+                <span class="w-2.5 h-6 gold-metal inline-block"></span>
+                <span id="paddlesHeading">Bidder Paddles (12 Teams Active)</span>
+              </h3>
+              <p id="paddlesSubtext" class="text-xs text-slate-500 mt-0.5 ml-4">Click any team's paddle to place the next bid. Each bid automatically resets the 10-second countdown.</p>
+            </div>
+            <div id="bidderModeBadge" class="hidden clip-slant-sm px-3.5 py-1.5 bg-royal-900 text-auric-200 font-tech text-xs font-bold uppercase tracking-wider"></div>
+          </div>
+          <div id="bidderPaddlesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PLAYER POOL MANAGER -->
+    <section id="view-players" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Add Player Form -->
+        <div class="lg:col-span-4 frame-card clip-chamfer h-fit">
+          <div class="frame-card-inner clip-chamfer p-5 sm:p-6 space-y-4">
+            <h2 class="font-display text-lg font-bold tracking-wider uppercase text-royal-950 flex items-center gap-2">
+              <span class="w-2 h-5 gold-metal inline-block"></span> Add Player
+            </h2>
+            <form id="addPlayerForm" class="space-y-3.5">
+              <div>
+                <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Player Name *</label>
+                <input id="inPlayerName" type="text" required placeholder="e.g. Aarav Sharma" class="w-full px-3 py-2 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600 focus:ring-2 focus:ring-royal-100" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Role *</label>
+                  <select id="inPlayerRole" class="w-full px-3 py-2 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600">
+                    <option value="Batter">Batter</option>
+                    <option value="Bowler">Bowler</option>
+                    <option value="All-Rounder">All-Rounder</option>
+                    <option value="Wicket-Keeper">Wicket-Keeper</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Nation <span class="text-slate-400 font-normal">(Opt)</span></label>
+                  <input id="inPlayerNation" type="text" placeholder="e.g. India" class="w-full px-3 py-2 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600" />
+                </div>
+              </div>
+              <div>
+                <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Base Price (Lakhs ₹)</label>
+                <div class="flex items-center gap-2">
+                  <input id="inPlayerBase" type="number" min="0" step="5" value="100" class="w-full px-3 py-2 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600" />
+                  <span id="basePricePreview" class="clip-slant-sm bg-royal-900 text-auric-200 font-tech text-xs font-extrabold px-3 py-2 whitespace-nowrap min-w-[76px] text-center">₹1 Cr</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">100 Lakhs = ₹1 Cr · Leave 0 for no minimum</p>
+              </div>
+              <div>
+                <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Player Photo <span class="text-slate-400 font-normal">(Opt)</span></label>
+                <div class="flex items-center gap-2.5">
+                  <div id="inPlayerPhotoPreview" class="w-12 h-12 clip-chamfer-sm bg-royal-950 border border-auric-400/50 flex items-center justify-center text-auric-200 overflow-hidden shrink-0">
+                    <i data-lucide="camera" class="w-5 h-5"></i>
+                  </div>
+                  <div class="flex-1 min-w-0 space-y-1.5">
+                    <div class="flex items-center gap-1.5">
+                      <label class="clip-slant-sm px-3 py-1.5 bg-royal-900 hover:bg-royal-800 text-white text-[11px] font-tech font-bold uppercase tracking-wider cursor-pointer transition flex items-center gap-1">
+                        <i data-lucide="image-plus" class="w-3.5 h-3.5 text-auric-200"></i> Upload Photo
+                        <input id="inPlayerPhotoFile" type="file" accept="image/*" class="hidden" />
+                      </label>
+                      <button id="clearPhotoPreviewBtn" type="button" class="hidden px-2.5 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-bold transition">
+                        Remove
+                      </button>
+                    </div>
+                    <input id="inPlayerPhotoUrl" type="url" placeholder="Or paste image URL (https://...)" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-royal-600" />
+                  </div>
+                </div>
+              </div>
+              <button type="submit" class="w-full py-2.5 clip-slant blue-btn text-white font-tech font-extrabold uppercase tracking-widest text-sm shadow-md transition">
+                Add to Auction Pool
+              </button>
+            </form>
+
+            <div class="pt-4 border-t border-slate-200 space-y-2.5">
+              <h3 class="font-tech text-xs font-extrabold uppercase tracking-widest text-royal-900">Bulk Import (CSV / Lines)</h3>
+              <p class="text-[11px] text-slate-500">Format: <code class="text-royal-800 bg-royal-50 px-1 py-0.5">Name, Role, Nation (opt), BaseLakhs (opt → 0), PhotoURL (opt)</code></p>
+              <textarea id="bulkImportText" rows="4" placeholder="Rohan Verma, Batter, India, 150&#10;Sam Carter, Bowler, Australia, &#10;Kiran Nair, All-Rounder" class="w-full px-3 py-2 bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-royal-600 font-mono"></textarea>
+              <div class="flex gap-2">
+                <button id="bulkImportBtn" type="button" class="flex-1 py-2 clip-slant-sm gold-metal hover:brightness-110 text-royal-950 font-tech text-xs font-extrabold uppercase tracking-wider shadow-sm transition">
+                  Import Lines
+                </button>
+                <label class="px-3.5 py-2 clip-slant-sm bg-royal-900 hover:bg-royal-800 text-white text-xs font-tech font-bold uppercase tracking-wider cursor-pointer transition flex items-center gap-1.5">
+                  <i data-lucide="upload" class="w-3.5 h-3.5 text-auric-200"></i> CSV File
+                  <input id="csvFileInput" type="file" accept=".csv,.txt" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Player List Table -->
+        <div class="lg:col-span-8 frame-card clip-chamfer">
+          <div class="frame-card-inner clip-chamfer p-5 sm:p-6 flex flex-col h-full">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-1 bg-slate-100 p-1 border border-slate-200">
+                <button data-filter="all" class="pool-filter-btn clip-slant-sm px-3.5 py-1 text-xs font-tech font-bold uppercase tracking-wider">All</button>
+                <button data-filter="upcoming" class="pool-filter-btn clip-slant-sm px-3.5 py-1 text-xs font-tech font-bold uppercase tracking-wider">Upcoming</button>
+                <button data-filter="sold" class="pool-filter-btn clip-slant-sm px-3.5 py-1 text-xs font-tech font-bold uppercase tracking-wider">Sold</button>
+                <button data-filter="unsold" class="pool-filter-btn clip-slant-sm px-3.5 py-1 text-xs font-tech font-bold uppercase tracking-wider">Unsold</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="reauctionUnsoldBtn" class="clip-slant-sm px-3.5 py-1.5 gold-metal hover:brightness-105 text-royal-950 font-tech text-xs font-extrabold uppercase tracking-wider transition">
+                  Re-Auction Unsold
+                </button>
+                <button id="loadSampleBtn" class="clip-slant-sm px-3.5 py-1.5 bg-royal-50 hover:bg-royal-100 text-royal-900 border border-royal-200 font-tech text-xs font-bold uppercase tracking-wider transition">
+                  Load Sample
+                </button>
+                <button id="clearPoolBtn" class="clip-slant-sm px-3.5 py-1.5 bg-slate-200 hover:bg-red-100 text-slate-700 hover:text-red-700 font-tech text-xs font-bold uppercase tracking-wider transition">
+                  Clear Pool
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-royal-950 text-auric-200 font-tech text-[11px] uppercase tracking-widest">
+                    <th class="py-2.5 px-3">Player</th>
+                    <th class="py-2.5 px-2">Role</th>
+                    <th class="py-2.5 px-2">Nation</th>
+                    <th class="py-2.5 px-2">Base</th>
+                    <th class="py-2.5 px-2">Status</th>
+                    <th class="py-2.5 px-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="playerTableBody" class="divide-y divide-slate-200">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TEAMS & SQUADS -->
+    <section id="view-teams" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display text-2xl font-bold uppercase tracking-wider text-royal-950 flex items-center gap-2">
+            <span class="w-2.5 h-6 gold-metal inline-block"></span> Teams &amp; Squads
+          </h2>
+          <p class="text-xs text-slate-500 ml-4">Live purse balances, squad slots filled, and acquired players for every franchise.</p>
+        </div>
+        <button id="exportCsvBtn" class="px-5 py-2.5 clip-slant blue-btn text-white font-tech text-xs font-extrabold uppercase tracking-widest flex items-center gap-1.5 shadow-md transition">
+          <i data-lucide="download" class="w-4 h-4 text-auric-200"></i> Export Results CSV
+        </button>
+      </div>
+      <div id="teamsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- TAB 4: RULES & SETUP -->
+    <section id="view-settings" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 frame-card clip-chamfer h-fit">
+          <div class="frame-card-inner clip-chamfer p-5 sm:p-6 space-y-4">
+            <h2 class="font-display text-lg font-bold tracking-wider uppercase text-royal-950 flex items-center gap-2">
+              <span class="w-2 h-5 gold-metal inline-block"></span> Auction Rules
+            </h2>
+            <div class="space-y-3.5">
+              <div>
+                <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Number of Bidders / Teams (2–20)</label>
+                <input id="cfgTeamCount" type="number" min="2" max="20" value="12" class="w-full px-3 py-2 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600" />
+              </div>
+              <div>
+                <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Purse Limit per Bidder (Lakhs ₹)</label>
+                <div class="flex items-center gap-2">
+                  <input id="cfgPurseLimit" type="number" min="100" step="100" value="10000" class="w-full px-3 py-2 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600" />
+                  <span id="cfgPursePreview" class="clip-slant-sm bg-royal-900 text-auric-200 font-tech text-xs font-extrabold px-3 py-2 whitespace-nowrap min-w-[82px] text-center">₹100 Cr</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Max Players / Team</label>
+                  <input id="cfgMaxPlayers" type="number" min="1" max="30" value="15" class="w-full px-3 py-2 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600" />
+                </div>
+                <div>
+                  <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Countdown (sec)</label>
+                  <input id="cfgTimerSec" type="number" min="3" max="60" value="10" class="w-full px-3 py-2 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600" />
+                </div>
+              </div>
+              <div>
+                <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Bid Increment Rule</label>
+                <select id="cfgIncrementMode" class="w-full px-3 py-2 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600">
+                  <option value="ipl">IPL Smart Slabs (+10L / +20L / +25L / +50L)</option>
+                  <option value="fixed">Fixed Increment</option>
+                </select>
+              </div>
+              <div id="fixedIncWrapper" class="hidden">
+                <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Fixed Increment (Lakhs ₹)</label>
+                <input id="cfgFixedInc" type="number" min="5" step="5" value="20" class="w-full px-3 py-2 bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-royal-600" />
+              </div>
+              <button id="applyRulesBtn" class="w-full py-2.5 clip-slant blue-btn text-white font-tech font-extrabold uppercase tracking-widest text-sm shadow-md transition">
+                Save &amp; Apply Rules
+              </button>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200">
+              <button id="resetAuctionBtn" class="w-full py-2.5 clip-slant-sm bg-slate-200 hover:bg-red-100 text-slate-800 hover:text-red-800 font-tech font-bold uppercase tracking-wider text-xs transition">
+                Reset Auction Progress (Keep Players &amp; Teams)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Names Customization -->
+        <div class="lg:col-span-7 frame-card clip-chamfer">
+          <div class="frame-card-inner clip-chamfer p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-display text-lg font-bold tracking-wider uppercase text-royal-950 flex items-center gap-2">
+                <span class="w-2 h-5 gold-metal inline-block"></span> Customize Bidder / Team Names
+              </h2>
+              <span class="text-xs text-slate-400 font-medium">Auto-saved</span>
+            </div>
+            <div id="teamNamesEditor" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[460px] overflow-y-auto pr-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Live Sync / Hosting Modal -->
+  <div id="syncModal" class="hidden fixed inset-0 z-50 bg-royal-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="frame-gold-lg clip-chamfer max-w-xl w-full max-h-[90vh]">
+      <div class="bg-white clip-chamfer p-6 max-h-[88vh] overflow-y-auto space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b-2 border-royal-900/10">
+          <h3 class="font-display text-lg font-bold uppercase tracking-wider text-royal-950 flex items-center gap-2">
+            <i data-lucide="radio" class="w-5 h-5 text-auric-600"></i> Multi-Device Live Sync &amp; Hosting
+          </h3>
+          <button id="closeSyncModalBtn" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Run locally right now with all 12+ paddles on one screen, or connect a free <strong>Firebase Realtime Database</strong> so 12+ bidders can join from their own phones/laptops simultaneously.
+        </p>
+
+        <div class="space-y-3 bg-royal-50/70 p-4 border border-royal-200">
+          <div>
+            <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Firebase Realtime Database URL</label>
+            <input id="fbUrlInput" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full px-3 py-2 bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-royal-600 font-mono" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Room Code</label>
+              <input id="fbRoomInput" type="text" value="IPL2026" class="w-full px-3 py-2 bg-white border border-slate-300 text-xs text-slate-900 uppercase font-mono focus:outline-none focus:border-royal-600" />
+            </div>
+            <div>
+              <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Your Role</label>
+              <select id="fbRoleSelect" class="w-full px-3 py-2 bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-royal-600">
+                <option value="host">Host (Auctioneer)</option>
+                <option value="bidder">Bidder (Join as Team)</option>
+              </select>
+            </div>
+          </div>
+          <div id="fbTeamSelectWrap" class="hidden">
+            <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Select Your Team</label>
+            <select id="fbTeamSelect" class="w-full px-3 py-2 bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-royal-600"></select>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button id="connectSyncBtn" class="flex-1 py-2.5 clip-slant blue-btn text-white font-tech font-extrabold uppercase tracking-wider text-xs shadow-sm transition">
+              Connect Live Sync
+            </button>
+            <button id="disconnectSyncBtn" class="px-4 py-2.5 clip-slant-sm bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-tech font-bold uppercase tracking-wider text-xs transition">
+              Use Local Mode
+            </button>
+          </div>
+          <p id="syncFeedback" class="text-[11px] text-slate-500 hidden"></p>
+        </div>
+
+        <div class="bg-auric-50 p-4 border-l-4 border-l-auric-500 space-y-2 text-xs text-slate-700">
+          <p class="font-tech font-extrabold uppercase tracking-wider text-royal-950">How to Host Free in 3 Minutes:</p>
+          <ol class="list-decimal list-inside space-y-1">
+            <li>Download this HTML file and rename it <code class="text-royal-800 bg-white px-1 border border-slate-200">index.html</code>.</li>
+            <li>Drag &amp; drop the folder onto <strong>Netlify Drop</strong> (<code class="text-royal-800">app.netlify.com/drop</code>) or push to <strong>GitHub Pages</strong>.</li>
+            <li>For 12+ phones bidding live: create a free project in <strong>Firebase Console</strong> → Build → <strong>Realtime Database</strong> (start in test mode), copy the <code class="text-royal-800">https://...firebaseio.com</code> URL, and paste it above.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-royal-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="frame-gold-lg clip-chamfer-sm max-w-sm w-full">
+      <div class="bg-white clip-chamfer-sm p-6 space-y-4">
+        <h3 id="confirmTitle" class="font-display text-lg font-bold uppercase tracking-wider text-royal-950">Confirm Action</h3>
+        <p id="confirmMessage" class="text-xs text-slate-600 leading-relaxed"></p>
+        <div class="flex justify-end gap-2">
+          <button id="confirmCancelBtn" class="px-4 py-2 clip-slant-sm bg-slate-100 hover:bg-slate-200 text-slate-700 font-tech text-xs font-bold uppercase tracking-wider transition">Cancel</button>
+          <button id="confirmOkBtn" class="px-5 py-2 clip-slant-sm blue-btn text-white font-tech text-xs font-extrabold uppercase tracking-wider transition">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Player Photo Modal -->
+  <div id="photoModal" class="hidden fixed inset-0 z-50 bg-royal-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="frame-gold-lg clip-chamfer-sm max-w-sm w-full">
+      <div class="bg-white clip-chamfer-sm p-6 space-y-4">
+        <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+          <h3 id="photoModalTitle" class="font-display text-base font-bold uppercase tracking-wider text-royal-950 truncate">Update Player Photo</h3>
+          <button id="closePhotoModalBtn" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="flex flex-col items-center gap-3">
+          <div class="p-[2px] gold-metal clip-chamfer-sm">
+            <div id="editPhotoPreview" class="w-24 h-24 clip-chamfer-sm bg-royal-950 flex items-center justify-center text-auric-200 overflow-hidden font-display text-2xl font-bold"></div>
+          </div>
+          <label class="w-full py-2.5 px-3 clip-slant-sm bg-royal-900 hover:bg-royal-800 text-white font-tech text-xs font-bold uppercase tracking-wider cursor-pointer transition flex items-center justify-center gap-1.5">
+            <i data-lucide="upload" class="w-4 h-4 text-auric-200"></i> Choose Image File
+            <input id="editPhotoFileInput" type="file" accept="image/*" class="hidden" />
+          </label>
+          <input id="editPhotoUrlInput" type="url" placeholder="Or paste image URL (https://...)" class="w-full px-3 py-2 bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-royal-600" />
+        </div>
+        <div class="flex justify-between gap-2 pt-1">
+          <button id="removeEditPhotoBtn" class="px-3.5 py-2 clip-slant-sm bg-slate-100 hover:bg-slate-200 text-slate-700 font-tech text-xs font-bold uppercase tracking-wider transition">Remove</button>
+          <button id="saveEditPhotoBtn" class="px-5 py-2 clip-slant-sm gold-metal hover:brightness-110 text-royal-950 font-tech text-xs font-extrabold uppercase tracking-wider shadow-sm transition">Save Photo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'ipl_mega_auction_v1';
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 34;
+
+      const TEAM_PALETTE = [
+        '#1D4ED8', '#D4A017', '#0F3D91', '#B07D0B', '#2563EB', '#EAB308',
+        '#1E40AF', '#CA8A04', '#0284C7', '#A16207', '#1E3A8A', '#D97706',
+        '#0369A1', '#B45309', '#1D4ED8', '#CA8A04', '#0F3D91', '#D4A017',
+        '#2563EB', '#B07D0B'
+      ];
+
+      const DEFAULT_TEAM_NAMES = [
+        'Mumbai Mavericks', 'Chennai Strikers', 'Bengaluru Royals', 'Kolkata Knights',
+        'Hyderabad Suns', 'Delhi Capitals XI', 'Rajasthan Kings', 'Punjab Lions',
+        'Gujarat Titans XI', 'Lucknow Giants', 'Kochi Tuskers', 'Pune Warriors',
+        'Ahmedabad Blazers', 'Jaipur Panthers', 'Chandigarh Wolves', 'Nagpur Falcons',
+        'Indore Hurricanes', 'Vizag Mariners', 'Guwahati Rhinos', 'Goa Chargers'
+      ];
+
+      function createSamplePlayers() {
+        const samples = [
+          ['Aarav Sharma', 'Batter', 'India', 200],
+          ['Liam Vance', 'All-Rounder', 'Australia', 200],
+          ['Rohan Kulkarni', 'Bowler', 'India', 150],
+          ['Marcus Thorne', 'Wicket-Keeper', 'England', 150],
+          ['Dev Patel', 'Batter', 'India', 100],
+          ['Kagiso Mokoena', 'Bowler', 'South Africa', 200],
+          ['Rashid Al-Mansoor', 'Bowler', 'Afghanistan', 200],
+          ['Nikhil Menon', 'All-Rounder', '', 50],
+          ['Trent Whitaker', 'Bowler', 'New Zealand', 150],
+          ['Vikramaditya Nair', 'Wicket-Keeper', 'India', 100],
+          ['Andre Baptiste', 'All-Rounder', 'West Indies', 200],
+          ['Siddharth Rao', 'Batter', '', 50],
+          ['Mitchell Fraser', 'Batter', 'Australia', 150],
+          ['Arjun Deshmukh', 'Bowler', 'India', 75],
+          ['Pathum Bandara', 'Batter', 'Sri Lanka', 100],
+          ['Kabir Malhotra', 'All-Rounder', 'India', 50]
+        ];
+        return samples.map((p, idx) => ({
+          id: 'p_' + (Date.now() + idx),
+          name: p[0],
+          role: p[1],
+          nation: p[2],
+          basePrice: p[3],
+          photo: '',
+          status: 'upcoming',
+          soldPrice: 0,
+          soldTo: null
+        }));
+      }
+
+      function createDefaultTeams(count, purseLimit) {
+        const list = [];
+        for (let i = 0; i < count; i++) {
+          list.push({
+            id: 't_' + (i + 1),
+            name: DEFAULT_TEAM_NAMES[i] || ('Team ' + (i + 1)),
+            color: TEAM_PALETTE[i % TEAM_PALETTE.length],
+            purseRemaining: purseLimit
+          });
+        }
+        return list;
+      }
+
+      const defaultState = {
+        config: {
+          teamCount: 12,
+          purseLimit: 10000,
+          maxPlayers: 15,
+          timerSeconds: 10,
+          incrementMode: 'ipl',
+          fixedIncrement: 20
+        },
+        teams: createDefaultTeams(12, 10000),
+        players: createSamplePlayers(),
+        auction: {
+          currentPlayerId: null,
+          currentBid: 0,
+          highestBidderId: null,
+          bidHistory: [],
+          isRunning: false,
+          isPaused: false,
+          timerEndsAt: 0,
+          timeLeftMs: 10000,
+          lastResult: null
+        }
+      };
+
+      let state = loadState();
+      if (!state.auction.currentPlayerId && state.players.length > 0) {
+        const firstUp = state.players.find(p => p.status === 'upcoming');
+        if (firstUp) state.auction.currentPlayerId = firstUp.id;
+      }
+
+      let activeTab = 'stage';
+      let poolFilter = 'all';
+      let soundEnabled = true;
+      let audioCtx = null;
+      let timerInterval = null;
+      let lastTickSecond = -1;
+      let confirmCallback = null;
+      let pendingPhotoData = '';
+      let editingPhotoPlayerId = null;
+      let editModalPhotoData = '';
+
+      const sync = {
+        enabled: false,
+        url: '',
+        room: 'IPL2026',
+        role: 'host',
+        myTeamId: null,
+        pollInterval: null,
+        lastBidTsProcessed: 0
+      };
+
+      // ---- Photo Helpers ----
+      function compressImageFile(file, callback) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 256;
+            const canvas = document.createElement('canvas');
+            const scale = Math.min(maxDim / img.width, maxDim / img.height, 1);
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            try {
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+              callback(dataUrl);
+            } catch (e) {
+              callback(ev.target.result || '');
+            }
+          };
+          img.onerror = () => showToast('Could not read image file.', 'error');
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function renderAvatarHtml(player, textClass) {
+        const initials = escapeHtml(getInitials(player ? player.name : '--'));
+        if (player && player.photo && player.photo.trim()) {
+          return `<img src="${escapeHtml(player.photo.trim())}" alt="${escapeHtml(player.name)}" class="w-full h-full object-cover" onerror="this.remove();" />`;
+        }
+        return `<span class="${textClass || ''}">${initials}</span>`;
+      }
+
+      function updateFormPhotoPreview() {
+        const box = document.getElementById('inPlayerPhotoPreview');
+        const clearBtn = document.getElementById('clearPhotoPreviewBtn');
+        const urlVal = document.getElementById('inPlayerPhotoUrl').value.trim();
+        const activePhoto = pendingPhotoData || urlVal;
+        if (activePhoto) {
+          box.innerHTML = `<img src="${escapeHtml(activePhoto)}" alt="Preview" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-[10px] text-red-400 font-bold\\'>Error</span>';" />`;
+          clearBtn.classList.remove('hidden');
+        } else {
+          box.innerHTML = `<i data-lucide="camera" class="w-5 h-5"></i>`;
+          clearBtn.classList.add('hidden');
+          if (window.lucide) lucide.createIcons();
+        }
+      }
+
+      // ---- Persistence ----
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.config && Array.isArray(parsed.teams) && Array.isArray(parsed.players)) {
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        if (sync.enabled && sync.role === 'host') {
+          pushHostStateToFirebase();
+        }
+      }
+
+      // ---- Formatting ----
+      function formatMoney(lakhs) {
+        const n = Number(lakhs) || 0;
+        if (n >= 100) {
+          const cr = n / 100;
+          return '₹' + (Number.isInteger(cr) ? cr.toFixed(0) : cr.toFixed(2).replace(/0$/, '')) + ' Cr';
+        }
+        return '₹' + n + ' L';
+      }
+
+      function getInitials(name) {
+        const parts = (name || '?').trim().split(/\s+/);
+        if (parts.length >= 2) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        return (parts[0].slice(0, 2) || '?').toUpperCase();
+      }
+
+      function getNextIncrement(currentBid) {
+        if (state.config.incrementMode === 'fixed') {
+          return Math.max(5, Number(state.config.fixedIncrement) || 20);
+        }
+        if (currentBid < 100) return 10;
+        if (currentBid < 200) return 20;
+        if (currentBid < 500) return 25;
+        return 50;
+      }
+
+      function getNextBidAmount() {
+        const player = getCurrentPlayer();
+        if (!player) return 0;
+        if (!state.auction.highestBidderId) return Number(player.basePrice) || 0;
+        return state.auction.currentBid + getNextIncrement(state.auction.currentBid);
+      }
+
+      function getCurrentPlayer() {
+        return state.players.find(p => p.id === state.auction.currentPlayerId) || null;
+      }
+
+      function getTeamSquad(teamId) {
+        return state.players.filter(p => p.status === 'sold' && p.soldTo === teamId);
+      }
+
+      function getTeamById(teamId) {
+        return state.teams.find(t => t.id === teamId) || null;
+      }
+
+      // ---- Sound Effects ----
+      function initAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+
+      function playTone(freq, duration, type = 'sine', gainVal = 0.08) {
+        if (!soundEnabled) return;
+        try {
+          initAudio();
+          if (!audioCtx) return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {}
+      }
+
+      function playBidSound() { playTone(660, 0.11, 'triangle', 0.1); }
+      function playTickSound(urgent) { playTone(urgent ? 920 : 520, 0.07, 'sine', urgent ? 0.09 : 0.04); }
+      function playSoldSound() {
+        playTone(523.25, 0.14, 'triangle', 0.12);
+        setTimeout(() => playTone(659.25, 0.14, 'triangle', 0.12), 110);
+        setTimeout(() => playTone(783.99, 0.3, 'triangle', 0.14), 220);
+      }
+      function playUnsoldSound() {
+        playTone(300, 0.18, 'sawtooth', 0.06);
+        setTimeout(() => playTone(220, 0.25, 'sawtooth', 0.06), 160);
+      }
+
+      // ---- Toast & Confirm Modal ----
+      function showToast(msg, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const colors = {
+          info: 'bg-royal-950 border-l-4 border-l-auric-400 text-white',
+          success: 'bg-white border-l-4 border-l-auric-500 text-royal-950 border border-slate-200',
+          warn: 'bg-auric-50 border-l-4 border-l-auric-500 text-royal-950 border border-auric-200',
+          error: 'bg-royal-950 border-l-4 border-l-red-500 text-red-100'
+        };
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto clip-chamfer-sm px-4 py-2.5 text-xs font-bold shadow-xl transition-all ${colors[type] || colors.info}`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          setTimeout(() => el.remove(), 250);
+        }, 2800);
+      }
+
+      function openConfirm(title, message, onConfirm) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        confirmCallback = onConfirm;
+        document.getElementById('confirmModal').classList.remove('hidden');
+      }
+
+      // ---- Auction Engine ----
+      function startTimerLoop() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+          if (!state.auction.isRunning || state.auction.isPaused || state.auction.lastResult) return;
+          if (sync.enabled && sync.role === 'bidder') {
+            const rem = Math.max(0, state.auction.timerEndsAt - Date.now());
+            state.auction.timeLeftMs = rem;
+            updateTimerUI();
+            return;
+          }
+          const rem = Math.max(0, state.auction.timerEndsAt - Date.now());
+          state.auction.timeLeftMs = rem;
+          const secCeil = Math.ceil(rem / 1000);
+          if (secCeil !== lastTickSecond && secCeil > 0 && secCeil <= 5) {
+            lastTickSecond = secCeil;
+            playTickSound(secCeil <= 3);
+          }
+          updateTimerUI();
+          if (rem <= 0) {
+            finalizeCurrentPlayer();
+          }
+        }, 80);
+      }
+
+      function startOrToggleBlock() {
+        const player = getCurrentPlayer();
+        if (!player) {
+          showToast('No upcoming players in the pool. Add players first.', 'warn');
+          return;
+        }
+        state.auction.lastResult = null;
+        if (!state.auction.isRunning) {
+          state.auction.isRunning = true;
+          state.auction.isPaused = false;
+          const dur = (state.config.timerSeconds || 10) * 1000;
+          state.auction.timeLeftMs = dur;
+          state.auction.timerEndsAt = Date.now() + dur;
+          lastTickSecond = -1;
+          playTickSound(false);
+          saveState();
+          renderAll();
+        } else {
+          state.auction.isPaused = !state.auction.isPaused;
+          if (!state.auction.isPaused) {
+            state.auction.timerEndsAt = Date.now() + state.auction.timeLeftMs;
+          }
+          saveState();
+          renderAll();
+        }
+      }
+
+      function resetCountdown() {
+        const dur = (state.config.timerSeconds || 10) * 1000;
+        state.auction.timeLeftMs = dur;
+        state.auction.timerEndsAt = Date.now() + dur;
+        lastTickSecond = -1;
+        saveState();
+        updateTimerUI();
+      }
+
+      function canTeamBid(team, amount) {
+        const player = getCurrentPlayer();
+        if (!player || state.auction.lastResult) return { ok: false, reason: 'Inactive' };
+        if (state.auction.highestBidderId === team.id) return { ok: false, reason: 'Leading' };
+        const squadCount = getTeamSquad(team.id).length;
+        if (squadCount >= state.config.maxPlayers) return { ok: false, reason: 'Squad Full' };
+        if (team.purseRemaining < amount) return { ok: false, reason: 'Low Purse' };
+        return { ok: true, reason: '' };
+      }
+
+      function placeBid(teamId) {
+        const team = getTeamById(teamId);
+        const player = getCurrentPlayer();
+        if (!team || !player || state.auction.lastResult) return;
+
+        if (sync.enabled && sync.role === 'bidder') {
+          if (teamId !== sync.myTeamId) return;
+          const amount = getNextBidAmount();
+          const check = canTeamBid(team, amount);
+          if (!check.ok) {
+            showToast(check.reason, 'warn');
+            return;
+          }
+          pushBidderBidToFirebase(teamId, amount);
+          playBidSound();
+          showToast('Bid sent: ' + formatMoney(amount), 'info');
+          return;
+        }
+
+        const amount = getNextBidAmount();
+        const check = canTeamBid(team, amount);
+        if (!check.ok) {
+          showToast(`${team.name}: ${check.reason}`, 'warn');
+          return;
+        }
+
+        state.auction.isRunning = true;
+        state.auction.isPaused = false;
+        state.auction.currentBid = amount;
+        state.auction.highestBidderId = team.id;
+        state.auction.bidHistory.unshift({
+          teamId: team.id,
+          teamName: team.name,
+          teamColor: team.color,
+          amount,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+        });
+
+        const dur = (state.config.timerSeconds || 10) * 1000;
+        state.auction.timeLeftMs = dur;
+        state.auction.timerEndsAt = Date.now() + dur;
+        lastTickSecond = -1;
+
+        playBidSound();
+        saveState();
+        renderAll();
+      }
+
+      function undoLastBid() {
+        if (state.auction.bidHistory.length === 0) {
+          showToast('No bids to undo for this player.', 'warn');
+          return;
+        }
+        state.auction.bidHistory.shift();
+        if (state.auction.bidHistory.length > 0) {
+          const prev = state.auction.bidHistory[0];
+          state.auction.currentBid = prev.amount;
+          state.auction.highestBidderId = prev.teamId;
+        } else {
+          state.auction.currentBid = 0;
+          state.auction.highestBidderId = null;
+        }
+        resetCountdown();
+        saveState();
+        renderAll();
+        showToast('Last bid undone.', 'info');
+      }
+
+      function finalizeCurrentPlayer(forceType = null) {
+        const player = getCurrentPlayer();
+        if (!player) return;
+        state.auction.isRunning = false;
+        state.auction.isPaused = false;
+
+        const isSold = forceType === 'sold'
+          ? Boolean(state.auction.highestBidderId)
+          : (forceType === 'unsold' ? false : Boolean(state.auction.highestBidderId));
+
+        if (isSold && state.auction.highestBidderId) {
+          const team = getTeamById(state.auction.highestBidderId);
+          player.status = 'sold';
+          player.soldPrice = state.auction.currentBid;
+          player.soldTo = team.id;
+          team.purseRemaining = Math.max(0, team.purseRemaining - state.auction.currentBid);
+
+          state.auction.lastResult = {
+            type: 'sold',
+            playerName: player.name,
+            playerPhoto: player.photo || '',
+            teamName: team.name,
+            teamColor: team.color,
+            price: state.auction.currentBid
+          };
+          playSoldSound();
+          if (typeof confetti === 'function') {
+            confetti({
+              particleCount: 95,
+              spread: 75,
+              origin: { y: 0.6 },
+              colors: ['#F0C445', '#2563EB', '#FFFFFF', '#FFF3B0']
+            });
+          }
+        } else {
+          player.status = 'unsold';
+          player.soldPrice = 0;
+          player.soldTo = null;
+          state.auction.lastResult = {
+            type: 'unsold',
+            playerName: player.name,
+            playerPhoto: player.photo || '',
+            teamName: '',
+            teamColor: '#EF4444',
+            price: player.basePrice
+          };
+          playUnsoldSound();
+        }
+        saveState();
+        renderAll();
+      }
+
+      function loadNextPlayer(specificId = null) {
+        let next = null;
+        if (specificId) {
+          next = state.players.find(p => p.id === specificId);
+          if (next && next.status === 'unsold') next.status = 'upcoming';
+        } else {
+          next = state.players.find(p => p.status === 'upcoming' && p.id !== state.auction.currentPlayerId)
+              || state.players.find(p => p.status === 'upcoming');
+        }
+        state.auction.currentPlayerId = next ? next.id : null;
+        state.auction.currentBid = 0;
+        state.auction.highestBidderId = null;
+        state.auction.bidHistory = [];
+        state.auction.isRunning = false;
+        state.auction.isPaused = false;
+        state.auction.lastResult = null;
+        state.auction.timeLeftMs = (state.config.timerSeconds || 10) * 1000;
+        state.auction.timerEndsAt = 0;
+        lastTickSecond = -1;
+        saveState();
+        renderAll();
+      }
+
+      // ---- Firebase Realtime Database REST Sync ----
+      function cleanFbUrl(url) {
+        return (url || '').trim().replace(/\/+$/, '');
+      }
+
+      async function pushHostStateToFirebase() {
+        if (!sync.enabled || sync.role !== 'host' || !sync.url) return;
+        try {
+          await fetch(`${sync.url}/auctions/${encodeURIComponent(sync.room)}/state.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(state)
+          });
+        } catch (e) {}
+      }
+
+      async function pushBidderBidToFirebase(teamId, amount) {
+        if (!sync.enabled || !sync.url) return;
+        try {
+          await fetch(`${sync.url}/auctions/${encodeURIComponent(sync.room)}/incomingBids.json`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              teamId,
+              amount,
+              playerId: state.auction.currentPlayerId,
+              ts: Date.now()
+            })
+          });
+        } catch (e) {
+          showToast('Failed to send bid. Check connection.', 'error');
+        }
+      }
+
+      function startSyncPolling() {
+        if (sync.pollInterval) clearInterval(sync.pollInterval);
+        sync.pollInterval = setInterval(async () => {
+          if (!sync.enabled || !sync.url) return;
+          try {
+            if (sync.role === 'host') {
+              const res = await fetch(`${sync.url}/auctions/${encodeURIComponent(sync.room)}/incomingBids.json`);
+              if (!res.ok) return;
+              const data = await res.json();
+              if (data && typeof data === 'object') {
+                const entries = Object.entries(data)
+                  .map(([k, v]) => ({ key: k, ...v }))
+                  .sort((a, b) => (a.ts || 0) - (b.ts || 0));
+                let processedAny = false;
+                for (const item of entries) {
+                  if ((item.ts || 0) <= sync.lastBidTsProcessed) continue;
+                  sync.lastBidTsProcessed = item.ts || Date.now();
+                  if (item.playerId === state.auction.currentPlayerId && !state.auction.lastResult) {
+                    const expected = getNextBidAmount();
+                    if (item.amount >= expected) {
+                      placeBid(item.teamId);
+                      processedAny = true;
+                    }
+                  }
+                }
+                if (processedAny) {
+                  fetch(`${sync.url}/auctions/${encodeURIComponent(sync.room)}/incomingBids.json`, { method: 'DELETE' }).catch(() => {});
+                }
+              }
+            } else {
+              const res = await fetch(`${sync.url}/auctions/${encodeURIComponent(sync.room)}/state.json`);
+              if (!res.ok) return;
+              const remote = await res.json();
+              if (remote && remote.config && remote.teams) {
+                state = remote;
+                renderAll();
+              }
+            }
+          } catch (e) {}
+        }, 550);
+      }
+
+      async function connectFirebaseSync() {
+        const url = cleanFbUrl(document.getElementById('fbUrlInput').value);
+        const room = (document.getElementById('fbRoomInput').value || 'IPL2026').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+        const role = document.getElementById('fbRoleSelect').value;
+        const teamId = document.getElementById('fbTeamSelect').value;
+        const fbMsg = document.getElementById('syncFeedback');
+
+        if (!url.startsWith('https://') || (!url.includes('firebaseio.com') && !url.includes('firebasedatabase.app'))) {
+          fbMsg.textContent = 'Enter a valid https:// Firebase Realtime Database URL.';
+          fbMsg.className = 'text-[11px] text-red-600 font-semibold';
+          return;
+        }
+
+        fbMsg.textContent = 'Testing connection...';
+        fbMsg.className = 'text-[11px] text-royal-700 font-semibold';
+
+        try {
+          const testRes = await fetch(`${url}/auctions/${encodeURIComponent(room)}/ping.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ts: Date.now() })
+          });
+          if (!testRes.ok) throw new Error('HTTP ' + testRes.status);
+
+          sync.enabled = true;
+          sync.url = url;
+          sync.room = room;
+          sync.role = role;
+          sync.myTeamId = role === 'bidder' ? teamId : null;
+          sync.lastBidTsProcessed = Date.now();
+
+          if (role === 'host') {
+            await pushHostStateToFirebase();
+          }
+          startSyncPolling();
+          updateSyncBadge();
+          renderAll();
+          document.getElementById('syncModal').classList.add('hidden');
+          showToast(`Connected as ${role.toUpperCase()} in room ${room}`, 'success');
+        } catch (err) {
+          fbMsg.textContent = 'Connection failed. Ensure Firebase RTDB is created in test mode and URL is correct.';
+          fbMsg.className = 'text-[11px] text-red-600 font-semibold';
+        }
+      }
+
+      function disconnectFirebaseSync() {
+        sync.enabled = false;
+        sync.role = 'host';
+        sync.myTeamId = null;
+        if (sync.pollInterval) clearInterval(sync.pollInterval);
+        updateSyncBadge();
+        renderAll();
+        document.getElementById('syncModal').classList.add('hidden');
+        showToast('Switched to Local Mode.', 'info');
+      }
+
+      function updateSyncBadge() {
+        const dot = document.getElementById('syncStatusDot');
+        const txt = document.getElementById('syncStatusText');
+        if (sync.enabled) {
+          dot.className = 'inline-block w-2 h-2 bg-white animate-pulse';
+          const myTeam = sync.myTeamId ? getTeamById(sync.myTeamId) : null;
+          txt.textContent = sync.role === 'host'
+            ? `LIVE HOST • Room ${sync.room}`
+            : `LIVE BIDDER • ${myTeam ? myTeam.name : sync.room}`;
+        } else {
+          dot.className = 'inline-block w-2 h-2 bg-auric-400';
+          txt.textContent = `Local Mode (${state.teams.length} Teams)`;
+        }
+      }
+
+      // ---- UI Rendering ----
+      function updateTimerUI() {
+        const totalMs = (state.config.timerSeconds || 10) * 1000;
+        const remMs = Math.max(0, state.auction.timeLeftMs);
+        const sec = (remMs / 1000).toFixed(1);
+        const fraction = Math.min(1, Math.max(0, remMs / totalMs));
+
+        const display = document.getElementById('timerDisplay');
+        const ring = document.getElementById('timerRing');
+        const label = document.getElementById('timerLabel');
+        const box = document.getElementById('timerBox');
+
+        display.textContent = sec;
+        ring.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - fraction)).toFixed(2);
+
+        box.classList.remove('pulse-danger');
+        if (!state.auction.isRunning) {
+          label.textContent = 'Ready';
+          label.className = 'font-tech text-[11px] font-extrabold uppercase tracking-widest text-auric-200';
+          display.className = 'font-display text-2xl font-bold tabular-nums text-white leading-none';
+          ring.setAttribute('stroke', '#F0C445');
+        } else if (state.auction.isPaused) {
+          label.textContent = 'Paused';
+          label.className = 'font-tech text-[11px] font-extrabold uppercase tracking-widest text-auric-200';
+          display.className = 'font-display text-2xl font-bold tabular-nums text-auric-200 leading-none';
+          ring.setAttribute('stroke', '#FDE68A');
+        } else if (remMs <= 3000) {
+          label.textContent = remMs <= 1500 ? 'Going Twice!' : 'Going Once!';
+          label.className = 'font-tech text-[11px] font-black uppercase tracking-widest text-red-400';
+          display.className = 'font-display text-2xl font-bold tabular-nums text-red-400 leading-none';
+          ring.setAttribute('stroke', '#EF4444');
+          box.classList.add('pulse-danger');
+        } else if (remMs <= 5000) {
+          label.textContent = 'Final Seconds';
+          label.className = 'font-tech text-[11px] font-extrabold uppercase tracking-widest text-auric-200';
+          display.className = 'font-display text-2xl font-bold tabular-nums text-auric-200 leading-none';
+          ring.setAttribute('stroke', '#F59E0B');
+        } else {
+          label.textContent = 'Live Bidding';
+          label.className = 'font-tech text-[11px] font-extrabold uppercase tracking-widest text-white';
+          display.className = 'font-display text-2xl font-bold tabular-nums text-white leading-none';
+          ring.setAttribute('stroke', '#F0C445');
+        }
+      }
+
+      function renderStage() {
+        const upcoming = state.players.filter(p => p.status === 'upcoming').length;
+        const sold = state.players.filter(p => p.status === 'sold');
+        const unsold = state.players.filter(p => p.status === 'unsold').length;
+        const totalSpent = sold.reduce((sum, p) => sum + (p.soldPrice || 0), 0);
+
+        document.getElementById('statUpcoming').textContent = upcoming;
+        document.getElementById('statSold').textContent = sold.length;
+        document.getElementById('statUnsold').textContent = unsold;
+        document.getElementById('statSpent').textContent = formatMoney(totalSpent);
+        document.getElementById('navPlayerCount').textContent = state.players.length;
+
+        const player = getCurrentPlayer();
+        const isRemoteBidder = sync.enabled && sync.role === 'bidder';
+        document.getElementById('auctioneerControls').classList.toggle('hidden', isRemoteBidder);
+
+        // Result overlay
+        const overlay = document.getElementById('resultOverlay');
+        if (state.auction.lastResult) {
+          const r = state.auction.lastResult;
+          overlay.classList.remove('hidden');
+          const rpWrap = document.getElementById('resultPhotoWrap');
+          const rpInner = document.getElementById('resultPhotoInner');
+          if (r.playerPhoto) {
+            rpInner.innerHTML = `<img src="${escapeHtml(r.playerPhoto)}" alt="${escapeHtml(r.playerName)}" class="w-full h-full object-cover" onerror="document.getElementById('resultPhotoWrap').classList.add('hidden');" />`;
+            rpWrap.classList.remove('hidden');
+          } else {
+            rpWrap.classList.add('hidden');
+          }
+          const stamp = document.getElementById('resultStamp');
+          if (r.type === 'sold') {
+            stamp.textContent = 'SOLD!';
+            stamp.className = 'stamp-in clip-slant border-2 border-auric-400 gold-metal text-royal-950 px-10 py-2.5 font-display text-4xl sm:text-5xl font-bold tracking-widest uppercase mb-4 shadow-2xl';
+            document.getElementById('resultSubtext').textContent = `${r.playerName} → ${r.teamName}`;
+            document.getElementById('resultDetail').textContent = `Winning Bid: ${formatMoney(r.price)}`;
+          } else {
+            stamp.textContent = 'UNSOLD';
+            stamp.className = 'stamp-in clip-slant border-2 border-red-400 bg-red-600/20 text-red-200 px-10 py-2.5 font-display text-4xl sm:text-5xl font-bold tracking-widest uppercase mb-4';
+            document.getElementById('resultSubtext').textContent = `${r.playerName} went unsold`;
+            document.getElementById('resultDetail').textContent = `Moved to Unsold Pool (Base: ${formatMoney(r.price)})`;
+          }
+          document.getElementById('nextAfterResultBtn').classList.toggle('hidden', isRemoteBidder);
+        } else {
+          overlay.classList.add('hidden');
+        }
+
+        if (player) {
+          const av = document.getElementById('playerAvatar');
+          if (player.photo && player.photo.trim()) {
+            av.innerHTML = `<img src="${escapeHtml(player.photo.trim())}" alt="${escapeHtml(player.name)}" class="w-full h-full object-cover" onerror="this.parentElement.textContent='${escapeHtml(getInitials(player.name))}';" />`;
+          } else {
+            av.textContent = getInitials(player.name);
+          }
+          document.getElementById('playerName').textContent = player.name;
+          document.getElementById('playerRoleBadge').textContent = player.role;
+          const nationBadge = document.getElementById('playerNationBadge');
+          if (player.nation && player.nation.trim()) {
+            nationBadge.textContent = player.nation.trim();
+            nationBadge.classList.remove('hidden');
+          } else {
+            nationBadge.classList.add('hidden');
+          }
+          document.getElementById('playerBasePrice').textContent = formatMoney(player.basePrice);
+
+          const curBid = state.auction.highestBidderId ? state.auction.currentBid : (Number(player.basePrice) || 0);
+          const nextBid = getNextBidAmount();
+          document.getElementById('currentBidDisplay').textContent = formatMoney(curBid);
+          document.getElementById('nextBidHint').textContent = state.auction.highestBidderId
+            ? `Next Bid: ${formatMoney(nextBid)} (+${formatMoney(nextBid - curBid)})`
+            : `Opening Bid: ${formatMoney(player.basePrice)}`;
+
+          const hbBox = document.getElementById('highestBidderBox');
+          if (state.auction.highestBidderId) {
+            const leader = getTeamById(state.auction.highestBidderId);
+            hbBox.innerHTML = `
+              <span class="w-3.5 h-3.5 shrink-0 ring-2 ring-auric-200" style="background:${leader.color}"></span>
+              <span class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wider text-white truncate">${escapeHtml(leader.name)}</span>
+            `;
+          } else {
+            hbBox.innerHTML = `<span class="font-tech text-sm sm:text-base font-semibold text-white/60 uppercase tracking-wide">No bids yet — open at base price</span>`;
+          }
+        } else {
+          document.getElementById('playerAvatar').textContent = '--';
+          document.getElementById('playerName').textContent = 'Auction Pool Complete';
+          document.getElementById('playerRoleBadge').textContent = 'Done';
+          document.getElementById('playerNationBadge').classList.add('hidden');
+          document.getElementById('playerBasePrice').textContent = '₹0 L';
+          document.getElementById('currentBidDisplay').textContent = '—';
+          document.getElementById('nextBidHint').textContent = 'Add more players or re-auction unsold players.';
+          document.getElementById('highestBidderBox').innerHTML = `<span class="font-tech text-sm text-white/60 uppercase">All upcoming players processed.</span>`;
+        }
+
+        const spBtn = document.getElementById('startPauseBtn');
+        if (!state.auction.isRunning) {
+          spBtn.innerHTML = `<i data-lucide="play" class="w-4 h-4"></i> Start Block`;
+        } else if (state.auction.isPaused) {
+          spBtn.innerHTML = `<i data-lucide="play" class="w-4 h-4"></i> Resume`;
+        } else {
+          spBtn.innerHTML = `<i data-lucide="pause" class="w-4 h-4"></i> Pause`;
+        }
+
+        updateTimerUI();
+
+        // Bid Log
+        const logEl = document.getElementById('bidLogList');
+        document.getElementById('bidCountBadge').textContent = `${state.auction.bidHistory.length} bid${state.auction.bidHistory.length === 1 ? '' : 's'}`;
+        if (state.auction.bidHistory.length === 0) {
+          logEl.innerHTML = `<div class="text-center py-12 text-xs text-slate-400 font-medium">Bids for the current player will appear here.</div>`;
+        } else {
+          logEl.innerHTML = state.auction.bidHistory.map((b, i) => `
+            <div class="clip-chamfer-sm flex items-center justify-between gap-2 px-3.5 py-2.5 border-l-4 ${i === 0 ? 'bg-royal-900 text-white border-l-auric-400 shadow-md' : 'bg-slate-50 text-slate-800 border-l-royal-600/40'}">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 shrink-0" style="background:${b.teamColor}"></span>
+                <span class="font-tech text-xs font-bold uppercase tracking-wide truncate">${escapeHtml(b.teamName)}</span>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-display text-sm font-bold ${i === 0 ? 'text-auric-200' : 'text-royal-900'}">${formatMoney(b.amount)}</p>
+                <p class="text-[10px] ${i === 0 ? 'text-royal-200' : 'text-slate-400'}">${b.time}</p>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        // Bidder Paddles Grid
+        const grid = document.getElementById('bidderPaddlesGrid');
+        const nextAmount = getNextBidAmount();
+        const teamsToShow = isRemoteBidder
+          ? state.teams.filter(t => t.id === sync.myTeamId)
+          : state.teams;
+
+        document.getElementById('paddlesHeading').textContent = isRemoteBidder
+          ? 'Your Live Bidding Paddle'
+          : `Bidder Paddles (${state.teams.length} Teams Active)`;
+        document.getElementById('paddlesSubtext').textContent = isRemoteBidder
+          ? `Tap your paddle to place a live bid. Countdown resets to ${state.config.timerSeconds}s after every bid.`
+          : `All ${state.teams.length} bidders can bid seamlessly. Each bid resets the ${state.config.timerSeconds}-second timer.`;
+
+        const modeBadge = document.getElementById('bidderModeBadge');
+        if (isRemoteBidder) {
+          modeBadge.classList.remove('hidden');
+          modeBadge.textContent = `Room: ${sync.room}`;
+          grid.className = 'grid grid-cols-1 max-w-md mx-auto gap-3.5';
+        } else {
+          modeBadge.classList.add('hidden');
+          grid.className = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3.5';
+        }
+
+        grid.innerHTML = teamsToShow.map(team => {
+          const squadCount = getTeamSquad(team.id).length;
+          const isLeader = state.auction.highestBidderId === team.id;
+          const check = canTeamBid(team, nextAmount);
+          const disabled = !check.ok;
+          const btnText = !player ? 'NO PLAYER' : (isLeader ? '★ LEADING' : (disabled ? check.reason.toUpperCase() : `BID ${formatMoney(nextAmount)}`));
+          const pursePct = Math.min(100, Math.max(0, (team.purseRemaining / Math.max(1, state.config.purseLimit)) * 100));
+
+          return `
+            <div class="p-[1.5px] clip-chamfer-sm transition ${isLeader ? 'gold-metal shadow-lg' : 'bg-gradient-to-b from-royal-700/30 to-slate-300/60 hover:from-auric-500 hover:to-royal-600'}">
+              <div class="clip-chamfer-sm h-full flex flex-col justify-between ${isLeader ? 'bg-gradient-to-b from-royal-900 to-royal-950 text-white' : 'bg-white text-slate-900'}">
+                <!-- Top Trapezoid Team Strip -->
+                <div class="h-1.5 w-full" style="background:${isLeader ? 'linear-gradient(90deg,#FFF3B0,#D4A017)' : team.color}"></div>
+                <div class="p-3 flex flex-col justify-between flex-1 gap-2.5">
+                  <div>
+                    <div class="flex items-center justify-between gap-1.5 mb-1">
+                      <h4 class="font-tech text-xs font-extrabold uppercase tracking-wide truncate ${isLeader ? 'text-auric-200' : 'text-royal-950'}" title="${escapeHtml(team.name)}">${escapeHtml(team.name)}</h4>
+                      <span class="font-tech text-[10px] font-bold px-1.5 py-0.5 shrink-0 ${isLeader ? 'bg-white/10 text-white' : 'bg-royal-50 text-royal-800'}">${squadCount}/${state.config.maxPlayers}</span>
+                    </div>
+                    <p class="text-[11px] mb-1.5 ${isLeader ? 'text-royal-200' : 'text-slate-500'}">Purse: <strong class="${isLeader ? 'text-white' : 'text-royal-950'}">${formatMoney(team.purseRemaining)}</strong></p>
+                    <div class="w-full h-1 ${isLeader ? 'bg-white/15' : 'bg-slate-200'} overflow-hidden">
+                      <div class="h-full" style="width:${pursePct}%; background:${isLeader ? '#F0C445' : '#1D4ED8'}"></div>
+                    </div>
+                  </div>
+                  <button data-bid-team="${team.id}" ${disabled ? 'disabled' : ''} class="w-full py-2 px-2 clip-slant-sm font-tech text-xs font-extrabold uppercase tracking-wider transition ${
+                    isLeader
+                      ? 'gold-metal text-royal-950 cursor-default'
+                      : disabled
+                        ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                        : 'blue-btn text-white shadow-sm active:scale-95'
+                  }">
+                    ${btnText}
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderPlayersTab() {
+        document.querySelectorAll('.pool-filter-btn').forEach(btn => {
+          const active = btn.dataset.filter === poolFilter;
+          btn.className = `pool-filter-btn clip-slant-sm px-3.5 py-1 text-xs font-tech font-bold uppercase tracking-wider transition ${active ? 'bg-royal-900 text-auric-200 shadow-sm' : 'text-slate-600 hover:text-royal-950'}`;
+        });
+
+        const tbody = document.getElementById('playerTableBody');
+        const filtered = state.players.filter(p => poolFilter === 'all' ? true : p.status === poolFilter);
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-xs text-slate-400">No players match this filter.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(p => {
+          const isCurrent = p.id === state.auction.currentPlayerId;
+          const buyer = p.soldTo ? getTeamById(p.soldTo) : null;
+          let statusHtml = `<span class="clip-slant-sm inline-block px-2.5 py-0.5 text-[11px] font-tech font-bold uppercase tracking-wider bg-royal-50 text-royal-800">Upcoming</span>`;
+          if (p.status === 'sold') {
+            statusHtml = `<span class="clip-slant-sm inline-block px-2.5 py-0.5 text-[11px] font-tech font-bold uppercase tracking-wider bg-auric-100 text-royal-950">Sold ${formatMoney(p.soldPrice)} (${buyer ? escapeHtml(buyer.name) : ''})</span>`;
+          } else if (p.status === 'unsold') {
+            statusHtml = `<span class="clip-slant-sm inline-block px-2.5 py-0.5 text-[11px] font-tech font-bold uppercase tracking-wider bg-slate-200 text-slate-600">Unsold</span>`;
+          }
+
+          return `
+            <tr class="hover:bg-royal-50/50 transition ${isCurrent ? 'bg-auric-50' : ''}">
+              <td class="py-2.5 px-3 font-bold text-royal-950">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 clip-chamfer-sm bg-royal-900 border border-auric-400/60 flex items-center justify-center text-[11px] font-bold text-auric-200 overflow-hidden shrink-0">
+                    ${renderAvatarHtml(p, '')}
+                  </div>
+                  <div class="min-w-0">
+                    <span>${escapeHtml(p.name)}</span>
+                    ${isCurrent ? '<span class="ml-1.5 clip-slant-sm inline-block text-[10px] px-2 py-0.5 gold-metal text-royal-950 font-tech font-extrabold uppercase">ON BLOCK</span>' : ''}
+                  </div>
+                </div>
+              </td>
+              <td class="py-2.5 px-2 text-slate-600 font-medium">${escapeHtml(p.role)}</td>
+              <td class="py-2.5 px-2 text-slate-500">${p.nation ? escapeHtml(p.nation) : '<span class="text-slate-300">—</span>'}</td>
+              <td class="py-2.5 px-2 font-display font-bold text-auric-700">${formatMoney(p.basePrice)}</td>
+              <td class="py-2.5 px-2">${statusHtml}</td>
+              <td class="py-2.5 px-3 text-right whitespace-nowrap">
+                <button data-edit-photo="${p.id}" class="p-1.5 bg-royal-50 hover:bg-auric-100 text-royal-800 border border-royal-200 mr-1 transition" title="Add / Edit Photo">
+                  <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                </button>
+                ${p.status !== 'sold' ? `<button data-put-block="${p.id}" class="clip-slant-sm px-3 py-1 blue-btn text-white font-tech text-[11px] font-bold uppercase tracking-wider mr-1 transition">Auction Now</button>` : ''}
+                <button data-del-player="${p.id}" class="p-1.5 bg-slate-100 hover:bg-red-100 text-slate-500 hover:text-red-700 transition" title="Delete Player">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderTeamsTab() {
+        const grid = document.getElementById('teamsGrid');
+        grid.innerHTML = state.teams.map(team => {
+          const squad = getTeamSquad(team.id);
+          const spent = state.config.purseLimit - team.purseRemaining;
+          const pct = Math.min(100, Math.max(0, (team.purseRemaining / Math.max(1, state.config.purseLimit)) * 100));
+
+          return `
+            <div class="frame-card clip-chamfer">
+              <div class="frame-card-inner clip-chamfer flex flex-col h-full">
+                <div class="bg-gradient-to-r from-royal-950 to-royal-800 px-4 py-3 flex items-center justify-between gap-2 text-white border-b-2 border-b-auric-400">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-3 h-3 shrink-0 ring-1 ring-white/50" style="background:${team.color}"></span>
+                    <h3 class="font-display text-base font-bold uppercase tracking-wider truncate">${escapeHtml(team.name)}</h3>
+                  </div>
+                  <span class="clip-slant-sm px-2.5 py-0.5 gold-metal text-royal-950 font-tech text-[11px] font-extrabold shrink-0">${squad.length} / ${state.config.maxPlayers}</span>
+                </div>
+
+                <div class="p-4 flex flex-col gap-3 flex-1">
+                  <div class="space-y-1.5">
+                    <div class="flex justify-between text-xs">
+                      <span class="text-slate-500">Remaining: <strong class="text-royal-900">${formatMoney(team.purseRemaining)}</strong></span>
+                      <span class="text-slate-400">Spent: ${formatMoney(spent)}</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-200 overflow-hidden">
+                      <div class="h-full" style="width:${pct}%; background:linear-gradient(90deg,#1D4ED8,#D4A017)"></div>
+                    </div>
+                  </div>
+
+                  <div class="border-t border-slate-200 pt-2.5 space-y-1.5 max-h-56 overflow-y-auto">
+                    ${squad.length === 0
+                      ? `<p class="text-xs text-slate-400 py-3 text-center">No players acquired yet.</p>`
+                      : squad.map(p => `
+                        <div class="flex items-center justify-between text-xs bg-slate-50 border-l-2 border-l-royal-600 px-2.5 py-1.5">
+                          <div class="flex items-center gap-2 min-w-0">
+                            <div class="w-6 h-6 clip-chamfer-sm bg-royal-900 flex items-center justify-center text-[10px] font-bold text-auric-200 overflow-hidden shrink-0">
+                              ${renderAvatarHtml(p, '')}
+                            </div>
+                            <div class="min-w-0 truncate">
+                              <span class="font-bold text-royal-950">${escapeHtml(p.name)}</span>
+                              <span class="text-[10px] text-slate-500 ml-1">${escapeHtml(p.role)}${p.nation ? ' • ' + escapeHtml(p.nation) : ''}</span>
+                            </div>
+                          </div>
+                          <span class="font-display font-bold text-auric-700 shrink-0 ml-2">${formatMoney(p.soldPrice)}</span>
+                        </div>
+                      `).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderSettingsTab() {
+        document.getElementById('cfgTeamCount').value = state.config.teamCount;
+        document.getElementById('cfgPurseLimit').value = state.config.purseLimit;
+        document.getElementById('cfgPursePreview').textContent = formatMoney(state.config.purseLimit);
+        document.getElementById('cfgMaxPlayers').value = state.config.maxPlayers;
+        document.getElementById('cfgTimerSec').value = state.config.timerSeconds;
+        document.getElementById('cfgIncrementMode').value = state.config.incrementMode;
+        document.getElementById('cfgFixedInc').value = state.config.fixedIncrement;
+        document.getElementById('fixedIncWrapper').classList.toggle('hidden', state.config.incrementMode !== 'fixed');
+
+        const editor = document.getElementById('teamNamesEditor');
+        editor.innerHTML = state.teams.map((t, idx) => `
+          <div class="flex items-center gap-2 bg-slate-50 p-2 border border-slate-200 border-l-4" style="border-left-color:${t.color}">
+            <input type="color" data-team-color="${t.id}" value="${t.color}" class="w-7 h-7 cursor-pointer bg-transparent border-0 shrink-0" />
+            <span class="font-tech text-xs font-extrabold text-royal-900 w-6">#${idx + 1}</span>
+            <input type="text" data-team-name="${t.id}" value="${escapeHtml(t.name)}" class="flex-1 min-w-0 bg-white border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:outline-none focus:border-royal-600" />
+          </div>
+        `).join('');
+
+        const fbSel = document.getElementById('fbTeamSelect');
+        fbSel.innerHTML = state.teams.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+      }
+
+      function switchTab(tab) {
+        activeTab = tab;
+        ['stage', 'players', 'teams', 'settings'].forEach(t => {
+          document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        });
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const isAct = btn.dataset.tab === tab;
+          btn.classList.toggle('bg-white', isAct);
+          btn.classList.toggle('text-royal-950', isAct);
+          btn.classList.toggle('shadow-md', isAct);
+          btn.classList.toggle('text-royal-200', !isAct);
+          btn.classList.toggle('hover:text-white', !isAct);
+          btn.classList.toggle('hover:bg-white/10', !isAct);
+        });
+        document.getElementById('mobileNav').classList.add('hidden');
+        renderAll();
+      }
+
+      function renderAll() {
+        renderStage();
+        if (activeTab === 'players') renderPlayersTab();
+        if (activeTab === 'teams') renderTeamsTab();
+        if (activeTab === 'settings') renderSettingsTab();
+        updateSyncBadge();
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      // ---- Event Listeners ----
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileNav').classList.toggle('hidden');
+      });
+
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        const btn = document.getElementById('soundToggleBtn');
+        btn.innerHTML = `<i data-lucide="${soundEnabled ? 'volume-2' : 'volume-x'}" class="w-4 h-4"></i>`;
+        if (window.lucide) lucide.createIcons();
+        showToast(soundEnabled ? 'Sound effects ON' : 'Sound effects MUTED', 'info');
+      });
+
+      // Stage Controls
+      document.getElementById('startPauseBtn').addEventListener('click', startOrToggleBlock);
+      document.getElementById('resetTimerBtn').addEventListener('click', () => {
+        resetCountdown();
+        showToast(`Countdown reset to ${state.config.timerSeconds}s`, 'info');
+      });
+      document.getElementById('undoBidBtn').addEventListener('click', undoLastBid);
+      document.getElementById('forceSoldBtn').addEventListener('click', () => {
+        if (!state.auction.highestBidderId) {
+          showToast('No bids placed yet — cannot mark Sold.', 'warn');
+          return;
+        }
+        finalizeCurrentPlayer('sold');
+      });
+      document.getElementById('forceUnsoldBtn').addEventListener('click', () => finalizeCurrentPlayer('unsold'));
+      document.getElementById('skipPlayerBtn').addEventListener('click', () => loadNextPlayer());
+      document.getElementById('nextAfterResultBtn').addEventListener('click', () => loadNextPlayer());
+
+      document.getElementById('bidderPaddlesGrid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-bid-team]');
+        if (btn && !btn.disabled) {
+          placeBid(btn.dataset.bidTeam);
+        }
+      });
+
+      // Add Player Form
+      document.getElementById('inPlayerBase').addEventListener('input', e => {
+        document.getElementById('basePricePreview').textContent = formatMoney(e.target.value);
+      });
+
+      document.getElementById('inPlayerPhotoFile').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        compressImageFile(file, dataUrl => {
+          pendingPhotoData = dataUrl;
+          document.getElementById('inPlayerPhotoUrl').value = '';
+          updateFormPhotoPreview();
+        });
+        e.target.value = '';
+      });
+
+      document.getElementById('inPlayerPhotoUrl').addEventListener('input', () => {
+        pendingPhotoData = '';
+        updateFormPhotoPreview();
+      });
+
+      document.getElementById('clearPhotoPreviewBtn').addEventListener('click', () => {
+        pendingPhotoData = '';
+        document.getElementById('inPlayerPhotoUrl').value = '';
+        updateFormPhotoPreview();
+      });
+
+      document.getElementById('addPlayerForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('inPlayerName').value.trim();
+        const role = document.getElementById('inPlayerRole').value;
+        const nation = document.getElementById('inPlayerNation').value.trim();
+        const rawBase = document.getElementById('inPlayerBase').value.trim();
+        const parsedBase = rawBase === '' ? 0 : Number(rawBase);
+        const basePrice = Number.isFinite(parsedBase) && parsedBase >= 0 ? parsedBase : 0;
+        const photo = pendingPhotoData || document.getElementById('inPlayerPhotoUrl').value.trim();
+        if (!name) return;
+
+        const newPlayer = {
+          id: 'p_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+          name,
+          role,
+          nation,
+          basePrice,
+          photo,
+          status: 'upcoming',
+          soldPrice: 0,
+          soldTo: null
+        };
+        state.players.push(newPlayer);
+        if (!state.auction.currentPlayerId) state.auction.currentPlayerId = newPlayer.id;
+
+        document.getElementById('inPlayerName').value = '';
+        document.getElementById('inPlayerNation').value = '';
+        document.getElementById('inPlayerPhotoUrl').value = '';
+        pendingPhotoData = '';
+        updateFormPhotoPreview();
+        saveState();
+        renderAll();
+        showToast(`Added ${name} (${formatMoney(basePrice)})`, 'success');
+      });
+
+      // Bulk Import (missing base price defaults to 0)
+      function importPlayerLines(text) {
+        const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        let added = 0;
+        lines.forEach((line, idx) => {
+          const parts = line.split(',').map(s => s.trim());
+          if (!parts[0] || parts[0].toLowerCase() === 'name' || parts[0].toLowerCase() === 'player') return;
+          const name = parts[0];
+          const role = parts[1] || 'All-Rounder';
+          const nation = parts[2] || '';
+          const rawBase = parts[3];
+          const parsedBase = (rawBase !== undefined && rawBase !== '') ? Number(rawBase) : 0;
+          const basePrice = (Number.isFinite(parsedBase) && parsedBase >= 0) ? parsedBase : 0;
+          const photo = parts[4] || '';
+          const p = {
+            id: 'p_' + (Date.now() + idx) + '_' + Math.floor(Math.random() * 1000),
+            name, role, nation, basePrice, photo, status: 'upcoming', soldPrice: 0, soldTo: null
+          };
+          state.players.push(p);
+          if (!state.auction.currentPlayerId) state.auction.currentPlayerId = p.id;
+          added++;
+        });
+        if (added > 0) {
+          saveState();
+          renderAll();
+          showToast(`Imported ${added} player${added === 1 ? '' : 's'}`, 'success');
+        } else {
+          showToast('No valid player lines found.', 'warn');
+        }
+      }
+
+      document.getElementById('bulkImportBtn').addEventListener('click', () => {
+        const txt = document.getElementById('bulkImportText').value;
+        importPlayerLines(txt);
+        document.getElementById('bulkImportText').value = '';
+      });
+
+      document.getElementById('csvFileInput').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => importPlayerLines(ev.target.result || '');
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Pool Filters & Photo Edit Modal
+      document.querySelectorAll('.pool-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          poolFilter = btn.dataset.filter;
+          renderPlayersTab();
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+
+      function openEditPhotoModal(playerId) {
+        const p = state.players.find(x => x.id === playerId);
+        if (!p) return;
+        editingPhotoPlayerId = playerId;
+        editModalPhotoData = p.photo || '';
+        document.getElementById('photoModalTitle').textContent = `Photo: ${p.name}`;
+        document.getElementById('editPhotoUrlInput').value = (p.photo && !p.photo.startsWith('data:')) ? p.photo : '';
+        updateEditPhotoModalPreview(p.name);
+        document.getElementById('photoModal').classList.remove('hidden');
+      }
+
+      function updateEditPhotoModalPreview(fallbackName) {
+        const box = document.getElementById('editPhotoPreview');
+        const urlVal = document.getElementById('editPhotoUrlInput').value.trim();
+        const active = editModalPhotoData || urlVal;
+        if (active) {
+          box.innerHTML = `<img src="${escapeHtml(active)}" alt="Preview" class="w-full h-full object-cover" onerror="this.parentElement.textContent='${escapeHtml(getInitials(fallbackName || '?'))}';" />`;
+        } else {
+          box.textContent = getInitials(fallbackName || '?');
+        }
+      }
+
+      document.getElementById('closePhotoModalBtn').addEventListener('click', () => {
+        document.getElementById('photoModal').classList.add('hidden');
+        editingPhotoPlayerId = null;
+      });
+
+      document.getElementById('editPhotoFileInput').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const p = state.players.find(x => x.id === editingPhotoPlayerId);
+        compressImageFile(file, dataUrl => {
+          editModalPhotoData = dataUrl;
+          document.getElementById('editPhotoUrlInput').value = '';
+          updateEditPhotoModalPreview(p ? p.name : '?');
+        });
+        e.target.value = '';
+      });
+
+      document.getElementById('editPhotoUrlInput').addEventListener('input', () => {
+        editModalPhotoData = '';
+        const p = state.players.find(x => x.id === editingPhotoPlayerId);
+        updateEditPhotoModalPreview(p ? p.name : '?');
+      });
+
+      document.getElementById('removeEditPhotoBtn').addEventListener('click', () => {
+        const p = state.players.find(x => x.id === editingPhotoPlayerId);
+        if (p) {
+          p.photo = '';
+          saveState();
+          renderAll();
+          showToast(`Removed photo for ${p.name}`, 'info');
+        }
+        document.getElementById('photoModal').classList.add('hidden');
+        editingPhotoPlayerId = null;
+      });
+
+      document.getElementById('saveEditPhotoBtn').addEventListener('click', () => {
+        const p = state.players.find(x => x.id === editingPhotoPlayerId);
+        if (p) {
+          p.photo = editModalPhotoData || document.getElementById('editPhotoUrlInput').value.trim();
+          saveState();
+          renderAll();
+          showToast(`Updated photo for ${p.name}`, 'success');
+        }
+        document.getElementById('photoModal').classList.add('hidden');
+        editingPhotoPlayerId = null;
+      });
+
+      document.getElementById('playerTableBody').addEventListener('click', e => {
+        const photoBtn = e.target.closest('[data-edit-photo]');
+        if (photoBtn) {
+          openEditPhotoModal(photoBtn.dataset.editPhoto);
+          return;
+        }
+        const putBtn = e.target.closest('[data-put-block]');
+        if (putBtn) {
+          loadNextPlayer(putBtn.dataset.putBlock);
+          switchTab('stage');
+          showToast('Player placed on the auction block!', 'info');
+          return;
+        }
+        const delBtn = e.target.closest('[data-del-player]');
+        if (delBtn) {
+          const id = delBtn.dataset.delPlayer;
+          const p = state.players.find(x => x.id === id);
+          if (!p) return;
+          if (p.status === 'sold' && p.soldTo) {
+            const t = getTeamById(p.soldTo);
+            if (t) t.purseRemaining += p.soldPrice;
+          }
+          state.players = state.players.filter(x => x.id !== id);
+          if (state.auction.currentPlayerId === id) loadNextPlayer();
+          else { saveState(); renderAll(); }
+          showToast(`Removed ${p.name}`, 'info');
+        }
+      });
+
+      document.getElementById('reauctionUnsoldBtn').addEventListener('click', () => {
+        let count = 0;
+        state.players.forEach(p => {
+          if (p.status === 'unsold') {
+            p.status = 'upcoming';
+            count++;
+          }
+        });
+        if (count > 0) {
+          if (!state.auction.currentPlayerId) loadNextPlayer();
+          else { saveState(); renderAll(); }
+          showToast(`Moved ${count} unsold player(s) back to upcoming pool!`, 'success');
+        } else {
+          showToast('No unsold players to re-auction.', 'warn');
+        }
+      });
+
+      document.getElementById('loadSampleBtn').addEventListener('click', () => {
+        const samples = createSamplePlayers();
+        state.players = state.players.concat(samples);
+        if (!state.auction.currentPlayerId) state.auction.currentPlayerId = samples[0].id;
+        saveState();
+        renderAll();
+        showToast('Added 16 sample players.', 'success');
+      });
+
+      document.getElementById('clearPoolBtn').addEventListener('click', () => {
+        openConfirm('Clear All Players?', 'This will remove every player from the pool and refund all team purses.', () => {
+          state.players = [];
+          state.teams.forEach(t => t.purseRemaining = state.config.purseLimit);
+          loadNextPlayer();
+          showToast('Player pool cleared.', 'info');
+        });
+      });
+
+      // Export CSV
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const rows = [['Player', 'Role', 'Nation', 'BasePriceLakhs', 'Status', 'SoldPriceLakhs', 'Team', 'PhotoURL']];
+        state.players.forEach(p => {
+          const t = p.soldTo ? getTeamById(p.soldTo) : null;
+          const photoUrl = (p.photo && !p.photo.startsWith('data:')) ? p.photo : '';
+          rows.push([p.name, p.role, p.nation || '', p.basePrice, p.status, p.soldPrice || 0, t ? t.name : '', photoUrl]);
+        });
+        const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'premier_auction_results.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Exported auction results CSV!', 'success');
+      });
+
+      // Settings Controls
+      document.getElementById('cfgPurseLimit').addEventListener('input', e => {
+        document.getElementById('cfgPursePreview').textContent = formatMoney(e.target.value);
+      });
+
+      document.getElementById('cfgIncrementMode').addEventListener('change', e => {
+        document.getElementById('fixedIncWrapper').classList.toggle('hidden', e.target.value !== 'fixed');
+      });
+
+      document.getElementById('applyRulesBtn').addEventListener('click', () => {
+        const newCount = Math.min(20, Math.max(2, Number(document.getElementById('cfgTeamCount').value) || 12));
+        const newPurse = Math.max(100, Number(document.getElementById('cfgPurseLimit').value) || 10000);
+        const newMax = Math.min(30, Math.max(1, Number(document.getElementById('cfgMaxPlayers').value) || 15));
+        const newTimer = Math.min(60, Math.max(3, Number(document.getElementById('cfgTimerSec').value) || 10));
+        const newIncMode = document.getElementById('cfgIncrementMode').value;
+        const newFixedInc = Math.max(5, Number(document.getElementById('cfgFixedInc').value) || 20);
+
+        state.config = {
+          teamCount: newCount,
+          purseLimit: newPurse,
+          maxPlayers: newMax,
+          timerSeconds: newTimer,
+          incrementMode: newIncMode,
+          fixedIncrement: newFixedInc
+        };
+
+        if (newCount > state.teams.length) {
+          for (let i = state.teams.length; i < newCount; i++) {
+            state.teams.push({
+              id: 't_' + (i + 1) + '_' + Date.now(),
+              name: DEFAULT_TEAM_NAMES[i] || ('Team ' + (i + 1)),
+              color: TEAM_PALETTE[i % TEAM_PALETTE.length],
+              purseRemaining: newPurse
+            });
+          }
+        } else if (newCount < state.teams.length) {
+          state.teams = state.teams.slice(0, newCount);
+        }
+
+        state.teams.forEach(t => {
+          const spent = getTeamSquad(t.id).reduce((s, p) => s + (p.soldPrice || 0), 0);
+          t.purseRemaining = Math.max(0, newPurse - spent);
+        });
+
+        if (!state.auction.isRunning) {
+          state.auction.timeLeftMs = newTimer * 1000;
+        }
+
+        saveState();
+        renderAll();
+        showToast('Auction rules updated!', 'success');
+      });
+
+      document.getElementById('teamNamesEditor').addEventListener('input', e => {
+        if (e.target.dataset.teamName) {
+          const t = getTeamById(e.target.dataset.teamName);
+          if (t) {
+            t.name = e.target.value;
+            saveState();
+          }
+        } else if (e.target.dataset.teamColor) {
+          const t = getTeamById(e.target.dataset.teamColor);
+          if (t) {
+            t.color = e.target.value;
+            saveState();
+          }
+        }
+      });
+
+      document.getElementById('resetAuctionBtn').addEventListener('click', () => {
+        openConfirm('Reset Auction Progress?', 'All sold/unsold players will return to Upcoming and team purses will reset to full.', () => {
+          state.players.forEach(p => {
+            p.status = 'upcoming';
+            p.soldPrice = 0;
+            p.soldTo = null;
+          });
+          state.teams.forEach(t => t.purseRemaining = state.config.purseLimit);
+          loadNextPlayer(state.players[0] ? state.players[0].id : null);
+          showToast('Auction reset to start!', 'success');
+        });
+      });
+
+      // Sync Modal Events
+      document.getElementById('openSyncModalBtn').addEventListener('click', () => {
+        renderSettingsTab();
+        document.getElementById('syncModal').classList.remove('hidden');
+      });
+      document.getElementById('closeSyncModalBtn').addEventListener('click', () => {
+        document.getElementById('syncModal').classList.add('hidden');
+      });
+      document.getElementById('fbRoleSelect').addEventListener('change', e => {
+        document.getElementById('fbTeamSelectWrap').classList.toggle('hidden', e.target.value !== 'bidder');
+      });
+      document.getElementById('connectSyncBtn').addEventListener('click', connectFirebaseSync);
+      document.getElementById('disconnectSyncBtn').addEventListener('click', disconnectFirebaseSync);
+
+      // Confirm Modal Events
+      document.getElementById('confirmCancelBtn').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.add('hidden');
+        confirmCallback = null;
+      });
+      document.getElementById('confirmOkBtn').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.add('hidden');
+        if (typeof confirmCallback === 'function') confirmCallback();
+        confirmCallback = null;
+      });
+
+      // Boot
+      switchTab('stage');
+      startTimerLoop();
+    })();
+  </script>
+</body>
+</html>
