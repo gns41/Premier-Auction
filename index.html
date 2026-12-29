@@ -664,16 +664,22 @@
               </select>
             </div>
           </div>
-          <div id="fbTeamSelectWrap" class="hidden">
-            <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900 mb-1">Select Your Team</label>
+          <div id="fbTeamSelectWrap" class="hidden space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="block font-tech text-xs font-bold uppercase tracking-wider text-royal-900">Select Your Team</label>
+              <button id="fetchRoomTeamsBtn" type="button" class="text-[11px] font-bold text-royal-700 hover:text-royal-900 underline">Load Host Teams</button>
+            </div>
             <select id="fbTeamSelect" class="w-full px-3 py-2 bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-royal-600"></select>
           </div>
           <div class="flex flex-wrap gap-2 pt-1">
             <button id="connectSyncBtn" class="flex-1 py-2.5 clip-slant blue-btn text-white font-tech font-extrabold uppercase tracking-wider text-xs shadow-sm transition">
               Connect Live Sync
             </button>
+            <button id="copyJoinLinkBtn" type="button" class="hidden px-4 py-2.5 clip-slant-sm gold-metal hover:brightness-110 text-royal-950 font-tech font-extrabold uppercase tracking-wider text-xs shadow-sm transition">
+              Copy Join Link
+            </button>
             <button id="disconnectSyncBtn" class="px-4 py-2.5 clip-slant-sm bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-tech font-bold uppercase tracking-wider text-xs transition">
-              Use Local Mode
+              Local Mode
             </button>
           </div>
           <p id="syncFeedback" class="text-[11px] text-slate-500 hidden"></p>
@@ -804,6 +810,8 @@
       }
 
       const defaultState = {
+        rev: 1,
+        metaRev: 1,
         config: {
           teamCount: 12,
           purseLimit: 10000,
@@ -851,7 +859,15 @@
         role: 'host',
         myTeamId: null,
         pollInterval: null,
-        lastBidTsProcessed: 0
+        isPolling: false,
+        isPushing: false,
+        pushPending: false,
+        lastAppliedRev: -1,
+        lastAppliedMetaRev: -1,
+        metaDirty: true,
+        bidderLocalEndsAt: 0,
+        processedBidKeys: new Set(),
+        bidInFlight: false
       };
 
       // ---- Photo Helpers ----
@@ -904,21 +920,73 @@
         }
       }
 
+      // ---- State Normalizer (Firebase RTDB strips empty arrays & nulls) ----
+      function toArraySafe(val) {
+        if (Array.isArray(val)) return val.filter(Boolean);
+        if (val && typeof val === 'object') return Object.values(val).filter(Boolean);
+        return [];
+      }
+
+      function normalizeAuction(a) {
+        const srcA = a || {};
+        return {
+          currentPlayerId: srcA.currentPlayerId || null,
+          currentBid: Number(srcA.currentBid) || 0,
+          highestBidderId: srcA.highestBidderId || null,
+          bidHistory: toArraySafe(srcA.bidHistory),
+          isRunning: Boolean(srcA.isRunning),
+          isPaused: Boolean(srcA.isPaused),
+          timerEndsAt: Number(srcA.timerEndsAt) || 0,
+          timeLeftMs: Number(srcA.timeLeftMs) || 0,
+          lastResult: srcA.lastResult || null
+        };
+      }
+
+      function normalizeState(s) {
+        const base = s || JSON.parse(JSON.stringify(defaultState));
+        base.rev = Number(base.rev) || 1;
+        base.metaRev = Number(base.metaRev) || 1;
+        base.config = Object.assign({}, defaultState.config, base.config || {});
+        base.teams = toArraySafe(base.teams);
+        base.players = toArraySafe(base.players).map(p => ({
+          id: p.id,
+          name: p.name || '',
+          role: p.role || 'All-Rounder',
+          nation: p.nation || '',
+          basePrice: Number(p.basePrice) || 0,
+          photo: p.photo || '',
+          status: p.status || 'upcoming',
+          soldPrice: Number(p.soldPrice) || 0,
+          soldTo: p.soldTo || null
+        }));
+        base.auction = normalizeAuction(base.auction);
+        return base;
+      }
+
       // ---- Persistence ----
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (parsed && parsed.config && Array.isArray(parsed.teams) && Array.isArray(parsed.players)) {
-              return parsed;
+            if (parsed && parsed.config && parsed.teams && parsed.players) {
+              return normalizeState(parsed);
             }
           }
         } catch (e) {}
-        return JSON.parse(JSON.stringify(defaultState));
+        return normalizeState(JSON.parse(JSON.stringify(defaultState)));
       }
 
-      function saveState() {
+      function saveState(metaChanged = true) {
+        state.rev = (Number(state.rev) || 0) + 1;
+        if (metaChanged) {
+          state.metaRev = (Number(state.metaRev) || 0) + 1;
+          sync.metaDirty = true;
+        }
+        // Snapshot exact remaining ms so bidders never suffer from device clock skew
+        if (state.auction.isRunning && !state.auction.isPaused && state.auction.timerEndsAt > 0) {
+          state.auction.timeLeftMs = Math.max(0, state.auction.timerEndsAt - Date.now());
+        }
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {}
@@ -1045,7 +1113,7 @@
         timerInterval = setInterval(() => {
           if (!state.auction.isRunning || state.auction.isPaused || state.auction.lastResult) return;
           if (sync.enabled && sync.role === 'bidder') {
-            const rem = Math.max(0, state.auction.timerEndsAt - Date.now());
+            const rem = Math.max(0, sync.bidderLocalEndsAt - Date.now());
             state.auction.timeLeftMs = rem;
             updateTimerUI();
             return;
@@ -1096,7 +1164,7 @@
         state.auction.timeLeftMs = dur;
         state.auction.timerEndsAt = Date.now() + dur;
         lastTickSecond = -1;
-        saveState();
+        saveState(false);
         updateTimerUI();
       }
 
@@ -1116,16 +1184,19 @@
         if (!team || !player || state.auction.lastResult) return;
 
         if (sync.enabled && sync.role === 'bidder') {
-          if (teamId !== sync.myTeamId) return;
+          if (teamId !== sync.myTeamId || sync.bidInFlight) return;
           const amount = getNextBidAmount();
           const check = canTeamBid(team, amount);
           if (!check.ok) {
             showToast(check.reason, 'warn');
             return;
           }
-          pushBidderBidToFirebase(teamId, amount);
+          sync.bidInFlight = true;
           playBidSound();
-          showToast('Bid sent: ' + formatMoney(amount), 'info');
+          showToast('Sending bid: ' + formatMoney(amount) + '...', 'info');
+          pushBidderBidToFirebase(teamId, amount).finally(() => {
+            setTimeout(() => { sync.bidInFlight = false; }, 350);
+          });
           return;
         }
 
@@ -1154,7 +1225,7 @@
         lastTickSecond = -1;
 
         playBidSound();
-        saveState();
+        saveState(false);
         renderAll();
       }
 
@@ -1173,7 +1244,7 @@
           state.auction.highestBidderId = null;
         }
         resetCountdown();
-        saveState();
+        saveState(false);
         renderAll();
         showToast('Last bid undone.', 'info');
       }
@@ -1253,26 +1324,67 @@
         renderAll();
       }
 
-      // ---- Firebase Realtime Database REST Sync ----
+      // ---- Firebase Realtime Database REST Sync (Queued, Clock-Skew Safe, Rev-Gated) ----
       function cleanFbUrl(url) {
         return (url || '').trim().replace(/\/+$/, '');
       }
 
+      function fbBase(path) {
+        return `${sync.url}/auctions/${encodeURIComponent(sync.room)}/${path}.json`;
+      }
+
       async function pushHostStateToFirebase() {
         if (!sync.enabled || sync.role !== 'host' || !sync.url) return;
+        if (sync.isPushing) {
+          sync.pushPending = true;
+          return;
+        }
+        sync.isPushing = true;
         try {
-          await fetch(`${sync.url}/auctions/${encodeURIComponent(sync.room)}/state.json`, {
+          if (sync.metaDirty) {
+            const metaPayload = {
+              metaRev: state.metaRev,
+              config: state.config,
+              teams: state.teams,
+              players: state.players
+            };
+            const mRes = await fetch(fbBase('meta'), {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(metaPayload)
+            });
+            if (mRes.ok) sync.metaDirty = false;
+          }
+          const auctionSnap = JSON.parse(JSON.stringify(state.auction));
+          if (auctionSnap.isRunning && !auctionSnap.isPaused && auctionSnap.timerEndsAt > 0) {
+            auctionSnap.timeLeftMs = Math.max(0, auctionSnap.timerEndsAt - Date.now());
+          }
+          const livePayload = {
+            rev: state.rev,
+            metaRev: state.metaRev,
+            auction: auctionSnap
+          };
+          const res = await fetch(fbBase('live'), {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(state)
+            body: JSON.stringify(livePayload)
           });
-        } catch (e) {}
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+        } catch (e) {
+          // Retry on next change
+        } finally {
+          sync.isPushing = false;
+          if (sync.pushPending) {
+            sync.pushPending = false;
+            pushHostStateToFirebase();
+          }
+        }
       }
 
       async function pushBidderBidToFirebase(teamId, amount) {
         if (!sync.enabled || !sync.url) return;
         try {
-          await fetch(`${sync.url}/auctions/${encodeURIComponent(sync.room)}/incomingBids.json`, {
+          const res = await fetch(fbBase('incomingBids'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -1282,51 +1394,131 @@
               ts: Date.now()
             })
           });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
         } catch (e) {
-          showToast('Failed to send bid. Check connection.', 'error');
+          showToast('Failed to send bid. Check internet connection.', 'error');
+        }
+      }
+
+      async function fetchRoomTeamsPreview() {
+        const url = cleanFbUrl(document.getElementById('fbUrlInput').value);
+        const room = (document.getElementById('fbRoomInput').value || 'IPL2026').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+        const fbMsg = document.getElementById('syncFeedback');
+        if (!url.startsWith('https://')) {
+          fbMsg.textContent = 'Paste the Firebase URL first.';
+          fbMsg.className = 'text-[11px] text-red-600 font-semibold';
+          return;
+        }
+        fbMsg.textContent = 'Loading teams from room ' + room + '...';
+        fbMsg.className = 'text-[11px] text-royal-700 font-semibold';
+        try {
+          const res = await fetch(`${url}/auctions/${encodeURIComponent(room)}/meta/teams.json`, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const remoteTeams = await res.json();
+          if (Array.isArray(remoteTeams) && remoteTeams.length > 0) {
+            const fbSel = document.getElementById('fbTeamSelect');
+            fbSel.innerHTML = remoteTeams.map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)}</option>`).join('');
+            fbMsg.textContent = `Loaded ${remoteTeams.length} teams from room ${room}. Pick yours and connect!`;
+            fbMsg.className = 'text-[11px] text-emerald-700 font-semibold';
+          } else {
+            fbMsg.textContent = 'No active host found in room ' + room + ' yet. Ask the Host to connect first.';
+            fbMsg.className = 'text-[11px] text-amber-700 font-semibold';
+          }
+        } catch (e) {
+          fbMsg.textContent = 'Could not load room teams. Check the URL and Firebase test-mode rules.';
+          fbMsg.className = 'text-[11px] text-red-600 font-semibold';
         }
       }
 
       function startSyncPolling() {
         if (sync.pollInterval) clearInterval(sync.pollInterval);
+        sync.isPolling = false;
         sync.pollInterval = setInterval(async () => {
-          if (!sync.enabled || !sync.url) return;
+          if (!sync.enabled || !sync.url || sync.isPolling) return;
+          sync.isPolling = true;
           try {
             if (sync.role === 'host') {
-              const res = await fetch(`${sync.url}/auctions/${encodeURIComponent(sync.room)}/incomingBids.json`);
+              const res = await fetch(fbBase('incomingBids'), { cache: 'no-store' });
               if (!res.ok) return;
               const data = await res.json();
               if (data && typeof data === 'object') {
                 const entries = Object.entries(data)
                   .map(([k, v]) => ({ key: k, ...v }))
                   .sort((a, b) => (a.ts || 0) - (b.ts || 0));
-                let processedAny = false;
                 for (const item of entries) {
-                  if ((item.ts || 0) <= sync.lastBidTsProcessed) continue;
-                  sync.lastBidTsProcessed = item.ts || Date.now();
+                  if (sync.processedBidKeys.has(item.key)) continue;
+                  sync.processedBidKeys.add(item.key);
+                  // Keep set bounded
+                  if (sync.processedBidKeys.size > 400) {
+                    const firstKey = sync.processedBidKeys.values().next().value;
+                    sync.processedBidKeys.delete(firstKey);
+                  }
+                  // Delete only this specific bid key so concurrent bids are never wiped out
+                  fetch(`${sync.url}/auctions/${encodeURIComponent(sync.room)}/incomingBids/${encodeURIComponent(item.key)}.json`, { method: 'DELETE' }).catch(() => {});
+
                   if (item.playerId === state.auction.currentPlayerId && !state.auction.lastResult) {
                     const expected = getNextBidAmount();
-                    if (item.amount >= expected) {
+                    if (Number(item.amount) >= expected) {
                       placeBid(item.teamId);
-                      processedAny = true;
                     }
                   }
                 }
-                if (processedAny) {
-                  fetch(`${sync.url}/auctions/${encodeURIComponent(sync.room)}/incomingBids.json`, { method: 'DELETE' }).catch(() => {});
-                }
               }
             } else {
-              const res = await fetch(`${sync.url}/auctions/${encodeURIComponent(sync.room)}/state.json`);
+              // Bidder pulls tiny /live.json (~500B) and ONLY re-renders when rev changes!
+              const res = await fetch(fbBase('live'), { cache: 'no-store' });
               if (!res.ok) return;
-              const remote = await res.json();
-              if (remote && remote.config && remote.teams) {
-                state = remote;
+              const live = await res.json();
+              if (!live) return;
+
+              const remoteRev = Number(live.rev) || 0;
+              const remoteMetaRev = Number(live.metaRev) || 0;
+              let changed = false;
+
+              if (remoteMetaRev !== sync.lastAppliedMetaRev) {
+                const mRes = await fetch(fbBase('meta'), { cache: 'no-store' });
+                if (mRes.ok) {
+                  const meta = await mRes.json();
+                  if (meta && meta.config) {
+                    state.config = Object.assign({}, defaultState.config, meta.config);
+                    state.teams = toArraySafe(meta.teams);
+                    state.players = toArraySafe(meta.players).map(p => ({
+                      id: p.id,
+                      name: p.name || '',
+                      role: p.role || 'All-Rounder',
+                      nation: p.nation || '',
+                      basePrice: Number(p.basePrice) || 0,
+                      photo: p.photo || '',
+                      status: p.status || 'upcoming',
+                      soldPrice: Number(p.soldPrice) || 0,
+                      soldTo: p.soldTo || null
+                    }));
+                    state.metaRev = remoteMetaRev;
+                    sync.lastAppliedMetaRev = remoteMetaRev;
+                    changed = true;
+                  }
+                }
+              }
+
+              if (remoteRev !== sync.lastAppliedRev || changed) {
+                sync.lastAppliedRev = remoteRev;
+                state.rev = remoteRev;
+                state.auction = normalizeAuction(live.auction);
+                sync.bidInFlight = false;
+                if (state.auction.isRunning && !state.auction.isPaused) {
+                  sync.bidderLocalEndsAt = Date.now() + Math.max(0, Number(state.auction.timeLeftMs) || 0);
+                } else {
+                  sync.bidderLocalEndsAt = 0;
+                }
                 renderAll();
               }
             }
-          } catch (e) {}
-        }, 550);
+          } catch (e) {
+            // Silent retry on transient network hiccup
+          } finally {
+            sync.isPolling = false;
+          }
+        }, 400);
       }
 
       async function connectFirebaseSync() {
@@ -1342,7 +1534,7 @@
           return;
         }
 
-        fbMsg.textContent = 'Testing connection...';
+        fbMsg.textContent = 'Connecting to Firebase...';
         fbMsg.className = 'text-[11px] text-royal-700 font-semibold';
 
         try {
@@ -1351,25 +1543,68 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ ts: Date.now() })
           });
-          if (!testRes.ok) throw new Error('HTTP ' + testRes.status);
+          if (!testRes.ok) {
+            throw new Error(testRes.status === 401 ? 'Permission denied (check Firebase Rules are in test mode)' : 'HTTP ' + testRes.status);
+          }
 
           sync.enabled = true;
           sync.url = url;
           sync.room = room;
           sync.role = role;
           sync.myTeamId = role === 'bidder' ? teamId : null;
-          sync.lastBidTsProcessed = Date.now();
+          sync.lastAppliedRev = -1;
+          sync.lastAppliedMetaRev = -1;
+          sync.metaDirty = true;
+          sync.processedBidKeys.clear();
+          sync.bidInFlight = false;
+
+          try {
+            localStorage.setItem('ipl_auction_fb_cfg', JSON.stringify({ url, room }));
+          } catch (e) {}
 
           if (role === 'host') {
+            await fetch(`${url}/auctions/${encodeURIComponent(room)}/incomingBids.json`, { method: 'DELETE' }).catch(() => {});
             await pushHostStateToFirebase();
+            document.getElementById('copyJoinLinkBtn').classList.remove('hidden');
+          } else {
+            const [mRes, lRes] = await Promise.all([
+              fetch(`${url}/auctions/${encodeURIComponent(room)}/meta.json`, { cache: 'no-store' }),
+              fetch(`${url}/auctions/${encodeURIComponent(room)}/live.json`, { cache: 'no-store' })
+            ]);
+            if (mRes.ok) {
+              const meta = await mRes.json();
+              if (meta && meta.config) {
+                state.config = Object.assign({}, defaultState.config, meta.config);
+                state.teams = toArraySafe(meta.teams);
+                state.players = toArraySafe(meta.players).map(p => ({
+                  id: p.id, name: p.name || '', role: p.role || 'All-Rounder',
+                  nation: p.nation || '', basePrice: Number(p.basePrice) || 0,
+                  photo: p.photo || '', status: p.status || 'upcoming',
+                  soldPrice: Number(p.soldPrice) || 0, soldTo: p.soldTo || null
+                }));
+                sync.lastAppliedMetaRev = Number(meta.metaRev) || 0;
+              }
+            }
+            if (lRes.ok) {
+              const live = await lRes.json();
+              if (live && live.auction) {
+                state.auction = normalizeAuction(live.auction);
+                sync.lastAppliedRev = Number(live.rev) || 0;
+                if (state.auction.isRunning && !state.auction.isPaused) {
+                  sync.bidderLocalEndsAt = Date.now() + Math.max(0, Number(state.auction.timeLeftMs) || 0);
+                }
+              }
+            }
+            document.getElementById('copyJoinLinkBtn').classList.add('hidden');
           }
+
           startSyncPolling();
           updateSyncBadge();
           renderAll();
           document.getElementById('syncModal').classList.add('hidden');
           showToast(`Connected as ${role.toUpperCase()} in room ${room}`, 'success');
         } catch (err) {
-          fbMsg.textContent = 'Connection failed. Ensure Firebase RTDB is created in test mode and URL is correct.';
+          fbMsg.textContent = err.message || 'Connection failed. Check URL and Firebase Realtime Database Rules.';
           fbMsg.className = 'text-[11px] text-red-600 font-semibold';
         }
       }
@@ -2197,10 +2432,55 @@
         document.getElementById('syncModal').classList.add('hidden');
       });
       document.getElementById('fbRoleSelect').addEventListener('change', e => {
-        document.getElementById('fbTeamSelectWrap').classList.toggle('hidden', e.target.value !== 'bidder');
+        const isBidder = e.target.value === 'bidder';
+        document.getElementById('fbTeamSelectWrap').classList.toggle('hidden', !isBidder);
+        if (isBidder && document.getElementById('fbUrlInput').value.trim()) {
+          fetchRoomTeamsPreview();
+        }
       });
+      document.getElementById('fetchRoomTeamsBtn').addEventListener('click', fetchRoomTeamsPreview);
+      document.getElementById('copyJoinLinkBtn').addEventListener('click', () => {
+        if (!sync.url) return;
+        const base = window.location.origin + window.location.pathname;
+        const joinUrl = `${base}?fb=${encodeURIComponent(sync.url)}&room=${encodeURIComponent(sync.room)}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(joinUrl).then(() => showToast('Bidder Join Link copied!', 'success')).catch(() => fallbackCopy(joinUrl));
+        } else {
+          fallbackCopy(joinUrl);
+        }
+      });
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('Bidder Join Link copied!', 'success'); } catch (e) { showToast('Copy failed', 'warn'); }
+        ta.remove();
+      }
       document.getElementById('connectSyncBtn').addEventListener('click', connectFirebaseSync);
       document.getElementById('disconnectSyncBtn').addEventListener('click', disconnectFirebaseSync);
+
+      // Restore saved Firebase config or auto-open Bidder Join modal from ?fb=...&room=... link
+      (function initSyncParams() {
+        try {
+          const saved = JSON.parse(localStorage.getItem('ipl_auction_fb_cfg') || 'null');
+          if (saved && saved.url) document.getElementById('fbUrlInput').value = saved.url;
+          if (saved && saved.room) document.getElementById('fbRoomInput').value = saved.room;
+        } catch (e) {}
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const qFb = params.get('fb');
+          const qRoom = params.get('room');
+          if (qFb) {
+            document.getElementById('fbUrlInput').value = qFb;
+            if (qRoom) document.getElementById('fbRoomInput').value = qRoom;
+            document.getElementById('fbRoleSelect').value = 'bidder';
+            document.getElementById('fbTeamSelectWrap').classList.remove('hidden');
+            document.getElementById('syncModal').classList.remove('hidden');
+            fetchRoomTeamsPreview();
+          }
+        } catch (e) {}
+      })();
 
       // Confirm Modal Events
       document.getElementById('confirmCancelBtn').addEventListener('click', () => {
